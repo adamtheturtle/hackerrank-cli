@@ -169,7 +169,7 @@ MESSAGES-CONTROL.enable = [
 # Tests compare the complete expected sequence, including empty lists.
 MESSAGES-CONTROL.per-file-ignores = [
   "docs/source/conf.py:invalid-name",
-  "tests/*.py:use-implicit-booleaness-not-comparison"
+  "tests/*.py:use-implicit-booleaness-not-comparison",
 ]
 SPELLING.spelling-dict = "en_US"
 SPELLING.spelling-private-dict-file = "spelling_private_dict.txt"
