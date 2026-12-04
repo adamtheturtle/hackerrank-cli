@@ -24,7 +24,8 @@ def _load_repository(
             "See https://github.com/adamtheturtle/hackerrank-manifests/releases."
         )
         raise click.ClickException(message=message)
-    import hackerrank_manifests.repository  # noqa: PLC0415
+    # Load the optional dependency only for the manifest commands.
+    import hackerrank_manifests.repository  # noqa: PLC0415  # pylint: disable=import-outside-toplevel
 
     try:
         return hackerrank_manifests.repository.Repository.load(root=root)

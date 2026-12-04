@@ -1,4 +1,4 @@
-"""Exercise the manifest subcommands with synthetic repository content."""
+"""Exercise the manifest commands with synthetic repository content."""
 
 import sys
 from http import HTTPStatus
@@ -14,8 +14,8 @@ from hackerrank_cli import main
 _QUESTION_URL = "https://www.hackerrank.com/x/api/v3/questions/21"
 
 
-@pytest.fixture
-def manifests(tmp_path: Path) -> Path:
+@pytest.fixture(name="manifests")
+def make_manifests(tmp_path: Path) -> Path:
     """Create one question declaration."""
     _ = (tmp_path / "hackerrank-question.yml").write_text(
         data="""\
