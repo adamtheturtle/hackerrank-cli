@@ -52,7 +52,9 @@ def test_invalid_manifests(tmp_path: Path) -> None:
 
 
 def test_optional_manifest_library_missing(tmp_path: Path) -> None:
-    """An installation without the publisher directs operators to the wheel."""
+    """An installation without the publisher directs operators to the
+    wheel.
+    """
     with patch.dict(
         in_dict=sys.modules, values={"hackerrank_manifests": None}
     ):
@@ -88,7 +90,9 @@ def test_sync_manifest(
     status: str,
     expected: str,
 ) -> None:
-    """Successful and rejected syncs use the released publisher and SDK."""
+    """Successful and rejected syncs use the released publisher and
+    SDK.
+    """
     with respx.mock(assert_all_called=True) as router:
         _ = router.get(url=_QUESTION_URL).respond(
             status_code=status_code,

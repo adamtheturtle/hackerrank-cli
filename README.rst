@@ -204,9 +204,11 @@ The complete API commands require ``hackerrank>=2026.11.7``.
 Repository manifests
 --------------------
 
-Install the `HackerRank Manifests wheel <https://github.com/adamtheturtle/hackerrank-manifests/releases>`_
-in the same Python environment as the CLI. To add it to an existing uv tool
-installation, use ``uv tool install hackerrank-cli --with <wheel-url>``.
+Install the
+`HackerRank Manifests wheel <https://github.com/adamtheturtle/hackerrank-manifests/releases>`_
+in the same Python environment as the CLI.
+To add it to an existing uv tool installation, use
+``uv tool install hackerrank-cli --with <wheel-url>``.
 
 Validate project files and template references offline::
 

@@ -50,7 +50,7 @@ def create_manifests_cli(*, transport: Transport | None) -> click.Group:
         """Validate manifests and their local files offline."""
         repository = _load_repository(root=root)
         click.echo(
-            f"Validated {len(repository.questions)} questions and "
+            message=f"Validated {len(repository.questions)} questions and "
             f"{len(repository.templates)} templates."
         )
 
@@ -69,7 +69,7 @@ def create_manifests_cli(*, transport: Transport | None) -> click.Group:
     def sync(root: Path, *, create_missing: bool) -> None:
         """Publish questions followed by their interview templates."""
         repository = _load_repository(root=root)
-        token = os.environ.get("HACKERRANK_API_TOKEN", "").strip()
+        token = os.environ.get(key="HACKERRANK_API_TOKEN", default="").strip()
         if token == "":
             message = "Set HACKERRANK_API_TOKEN to publish."
             raise click.ClickException(message=message)
