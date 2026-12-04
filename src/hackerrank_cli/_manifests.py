@@ -25,7 +25,7 @@ def _load_repository(
         )
         raise click.ClickException(message=message)
     # Load the optional dependency only for the manifest commands.
-    import hackerrank_manifests.repository  # noqa: PLC0415  # pylint: disable=import-outside-toplevel
+    import hackerrank_manifests.repository  # noqa: PLC0415  # pylint: disable=C0415
 
     try:
         return hackerrank_manifests.repository.Repository.load(root=root)
