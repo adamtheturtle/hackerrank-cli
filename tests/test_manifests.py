@@ -14,8 +14,7 @@ from hackerrank_cli import main
 _QUESTION_URL = "https://www.hackerrank.com/x/api/v3/questions/21"
 
 
-@pytest.fixture(name="manifests")
-def make_manifests(tmp_path: Path) -> Path:
+def _make_manifests(*, tmp_path: Path) -> Path:
     """Create one question declaration."""
     _ = (tmp_path / "hackerrank-question.yml").write_text(
         data="""\
@@ -31,8 +30,9 @@ recommended_duration: 30
     return tmp_path
 
 
-def test_validate_manifests_offline(manifests: Path) -> None:
+def test_validate_manifests_offline(tmp_path: Path) -> None:
     """Local validation succeeds without a token."""
+    manifests = _make_manifests(tmp_path=tmp_path)
     result = CliRunner().invoke(
         cli=main,
         args=["manifests", "validate", str(object=manifests)],
@@ -65,8 +65,9 @@ def test_optional_manifest_library_missing(tmp_path: Path) -> None:
     assert "Install hackerrank-manifests" in result.output
 
 
-def test_sync_requires_credentials(manifests: Path) -> None:
+def test_sync_requires_credentials(tmp_path: Path) -> None:
     """An empty token fails before any remote request."""
+    manifests = _make_manifests(tmp_path=tmp_path)
     result = CliRunner().invoke(
         cli=main,
         args=["manifests", "sync", str(object=manifests)],
@@ -85,7 +86,7 @@ def test_sync_requires_credentials(manifests: Path) -> None:
     ],
 )
 def test_sync_manifest(
-    manifests: Path,
+    tmp_path: Path,
     status_code: int,
     status: str,
     expected: str,
@@ -93,6 +94,7 @@ def test_sync_manifest(
     """Successful and rejected syncs use the released publisher and
     SDK.
     """
+    manifests = _make_manifests(tmp_path=tmp_path)
     with respx.mock(assert_all_called=True) as router:
         _ = router.get(url=_QUESTION_URL).respond(
             status_code=status_code,
