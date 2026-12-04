@@ -93,7 +93,7 @@ hooks = [
   },
   {
     id = "file-contents-sorter",
-    files = 'spelling_private_dict\.txt$',
+    files = { glob = "**/spelling_private_dict.txt" },
     priority = 110,
     stages = ["pre-commit"],
     groups = ["fast"]
@@ -524,7 +524,7 @@ hooks = [
     entry = "uv run --locked --group=dev vale sync",
     language = "system",
     pass_filenames = false,
-    files = '(\.(rst|md)$|^\.vale\.ini$)',
+    files = { glob = ["**/*.{rst,md}", ".vale.ini"] },
 
     stages = ["pre-commit"],
     groups = ["fast"]
@@ -599,7 +599,7 @@ hooks = [
     entry = "uv run --locked --group=dev pyproject-fmt",
     language = "system",
     types_or = ["toml"],
-    files = "pyproject.toml",
+    files = { glob = "**/pyproject.toml" },
 
     priority = 200,
     stages = ["pre-commit"],
@@ -686,7 +686,7 @@ hooks = [
     entry = "uv lock --locked",
     language = "system",
     pass_filenames = false,
-    files = '(^pyproject\.toml$|^uv\.lock$)',
+    files = { glob = ["pyproject.toml", "uv.lock"] },
     priority = 95,
     stages = ["pre-commit"],
     groups = ["fast"]
