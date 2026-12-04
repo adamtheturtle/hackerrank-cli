@@ -35,7 +35,7 @@ def test_validate_manifests_offline(manifests: Path) -> None:
     """Local validation succeeds without a token."""
     result = CliRunner().invoke(
         cli=main,
-        args=["manifests", "validate", str(manifests)],
+        args=["manifests", "validate", str(object=manifests)],
         env={"HACKERRANK_API_TOKEN": ""},
     )
     assert result.exit_code == 0, result.output
@@ -45,7 +45,7 @@ def test_validate_manifests_offline(manifests: Path) -> None:
 def test_invalid_manifests(tmp_path: Path) -> None:
     """Validation failure produces a Click error."""
     result = CliRunner().invoke(
-        cli=main, args=["manifests", "validate", str(tmp_path)]
+        cli=main, args=["manifests", "validate", str(object=tmp_path)]
     )
     assert result.exit_code == 1
     assert "No HackerRank manifests found" in result.output
@@ -59,7 +59,7 @@ def test_optional_manifest_library_missing(tmp_path: Path) -> None:
         in_dict=sys.modules, values={"hackerrank_manifests": None}
     ):
         result = CliRunner().invoke(
-            cli=main, args=["manifests", "validate", str(tmp_path)]
+            cli=main, args=["manifests", "validate", str(object=tmp_path)]
         )
     assert result.exit_code == 1
     assert "Install hackerrank-manifests" in result.output
@@ -69,7 +69,7 @@ def test_sync_requires_credentials(manifests: Path) -> None:
     """An empty token fails before any remote request."""
     result = CliRunner().invoke(
         cli=main,
-        args=["manifests", "sync", str(manifests)],
+        args=["manifests", "sync", str(object=manifests)],
         env={"HACKERRANK_API_TOKEN": ""},
     )
     assert result.exit_code == 1
@@ -107,7 +107,7 @@ def test_sync_manifest(
             _ = router.put(url=_QUESTION_URL + "/").respond(status_code=204)
         result = CliRunner().invoke(
             cli=main,
-            args=["manifests", "sync", str(manifests)],
+            args=["manifests", "sync", str(object=manifests)],
             env={"HACKERRANK_API_TOKEN": "synthetic-token"},
         )
     assert expected in result.output

@@ -18,16 +18,16 @@ def _load_repository(
     *, root: Path
 ) -> "hackerrank_manifests.repository.Repository":
     """Load the manifest library only when invoking a manifest command."""
-    if find_spec("hackerrank_manifests") is None:
+    if find_spec(name="hackerrank_manifests") is None:
         message = (
             "Install hackerrank-manifests in the same environment. "
             "See https://github.com/adamtheturtle/hackerrank-manifests/releases."
         )
         raise click.ClickException(message=message)
-    from hackerrank_manifests.repository import Repository  # noqa: PLC0415
+    import hackerrank_manifests.repository  # noqa: PLC0415
 
     try:
-        return Repository.load(root=root)
+        return hackerrank_manifests.repository.Repository.load(root=root)
     except (OSError, ValueError) as error:
         raise click.ClickException(message=str(object=error)) from error
 
@@ -39,7 +39,7 @@ def create_manifests_cli(*, transport: Transport | None) -> click.Group:
     def manifests() -> None:
         """Validate and publish a repository of YAML declarations."""
 
-    @manifests.command()
+    @click.command()
     @click.argument(
         "root",
         required=False,
@@ -54,7 +54,7 @@ def create_manifests_cli(*, transport: Transport | None) -> click.Group:
             f"{len(repository.templates)} templates."
         )
 
-    @manifests.command()
+    @click.command()
     @click.argument(
         "root",
         required=False,
@@ -88,4 +88,6 @@ def create_manifests_cli(*, transport: Transport | None) -> click.Group:
         except (OSError, ValueError) as error:
             raise click.ClickException(message=str(object=error)) from error
 
+    manifests.add_command(cmd=validate)
+    manifests.add_command(cmd=sync)
     return manifests

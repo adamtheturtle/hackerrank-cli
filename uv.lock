@@ -765,7 +765,7 @@ wheels = [
 
 [[package]]
 name = "hackerrank"
-version = "2026.12.4"
+version = "2026.12.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beartype" },
@@ -775,9 +775,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/09/07/f3808b510278ee8c4231b38456b057fcb7a137ec7b8e46ba9833ddac9b76/hackerrank-2026.12.4.tar.gz", hash = "sha256:48f16c0e046bcaba2ec66f5e5389eb766e10051e92257e8f02349fa435ca3aa6", size = 222982, upload-time = "2026-12-04T12:54:29.464Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f4/3a/4c1cc6f0a5adffd009b259770d5ef06d5600e32416b132f3ddbc325a3b4b/hackerrank-2026.12.4.1.tar.gz", hash = "sha256:deea6173386fac4247ac3afc13f07cb463ad3cb48b661a5506116902b7d962e1", size = 224007, upload-time = "2026-12-04T14:19:48.782Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/25/26/951592a7096c007daf87bd7b5ecdcc10312ceff309becd1536128b26bde9/hackerrank-2026.12.4-py3-none-any.whl", hash = "sha256:0d116e4bf22852300ba557a971eadf382739a3c443d886087052f70196c56977", size = 104653, upload-time = "2026-12-04T12:54:28.111Z" },
+    { url = "https://files.pythonhosted.org/packages/91/02/71cf75b653a1e6917a7c4c0a5f9fccc1c740e362064ae1667a9a92cfebf8/hackerrank-2026.12.4.1-py3-none-any.whl", hash = "sha256:d6adad582e0e353901142933840b4dcc810effe17a0ebc705cd72aebc597c288", size = 105492, upload-time = "2026-12-04T14:19:47.273Z" },
 ]
 
 [[package]]
@@ -855,7 +855,7 @@ dev = [
 requires-dist = [
     { name = "click", specifier = ">=8.3,<8.6" },
     { name = "hackerrank", specifier = ">=2026.11.24.2" },
-    { name = "hackerrank-manifests", marker = "extra == 'manifests'", url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4/hackerrank_manifests-2026.12.4-py3-none-any.whl" },
+    { name = "hackerrank-manifests", marker = "extra == 'manifests'", url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "httpx2", specifier = ">=2.12" },
     { name = "pathspec", specifier = ">=1" },
@@ -874,7 +874,7 @@ dev = [
     { name = "doc8-inline-markup", specifier = "==2026.11.18.3" },
     { name = "doccmd", specifier = "==2026.9.16.1" },
     { name = "furo", specifier = "==2025.12.19" },
-    { name = "hackerrank-manifests", url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4/hackerrank_manifests-2026.12.4-py3-none-any.whl" },
+    { name = "hackerrank-manifests", url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl" },
     { name = "interrogate", specifier = "==1.7.0" },
     { name = "mypy", specifier = "==2.4.1" },
     { name = "mypy-pytest-parametrize", specifier = "==2026.10.5.1" },
@@ -917,8 +917,8 @@ dev = [
 
 [[package]]
 name = "hackerrank-manifests"
-version = "2026.12.4"
-source = { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4/hackerrank_manifests-2026.12.4-py3-none-any.whl" }
+version = "2026.12.4.2"
+source = { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl" }
 dependencies = [
     { name = "hackerrank" },
     { name = "markdown-it-py" },
@@ -926,12 +926,12 @@ dependencies = [
     { name = "ruamel-yaml" },
 ]
 wheels = [
-    { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4/hackerrank_manifests-2026.12.4-py3-none-any.whl", hash = "sha256:60a50b99855bbd1a79519f8347f2d09e13dc191045263ea7ef27174f6c79d433" },
+    { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl", hash = "sha256:1d532f2542b74fa4fbec7617b749a5d8e778fe89c921c9c62b14e27c49e7ff4e" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "hackerrank", specifier = ">=2026.12.4" },
+    { name = "hackerrank", specifier = ">=2026.12.4.1" },
     { name = "markdown-it-py", specifier = ">=4" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "ruamel-yaml", specifier = ">=0.18" },
