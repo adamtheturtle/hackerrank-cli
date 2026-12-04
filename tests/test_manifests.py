@@ -1,0 +1,116 @@
+"""Exercise the manifest commands with synthetic repository content."""
+
+import sys
+from http import HTTPStatus
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+import respx
+from click.testing import CliRunner
+
+from hackerrank_cli import main
+
+_QUESTION_URL = "https://www.hackerrank.com/x/api/v3/questions/21"
+
+
+def _make_manifests(*, tmp_path: Path) -> Path:
+    """Create one question declaration."""
+    _ = (tmp_path / "hackerrank-question.yml").write_text(
+        data="""\
+version: 1
+question_id: '21'
+question_type: whiteboard
+name: Draw a map
+problem_statement: Draw a map of a fictional town.
+recommended_duration: 30
+""",
+        encoding="utf-8",
+    )
+    return tmp_path
+
+
+def test_validate_manifests_offline(tmp_path: Path) -> None:
+    """Local validation succeeds without a token."""
+    manifests = _make_manifests(tmp_path=tmp_path)
+    result = CliRunner().invoke(
+        cli=main,
+        args=["manifests", "validate", str(object=manifests)],
+        env={"HACKERRANK_API_TOKEN": ""},
+    )
+    assert result.exit_code == 0, result.output
+    assert "Validated 1 questions and 0 templates" in result.output
+
+
+def test_invalid_manifests(tmp_path: Path) -> None:
+    """Validation failure produces a Click error."""
+    result = CliRunner().invoke(
+        cli=main, args=["manifests", "validate", str(object=tmp_path)]
+    )
+    assert result.exit_code == 1
+    assert "No HackerRank manifests found" in result.output
+
+
+def test_optional_manifest_library_missing(tmp_path: Path) -> None:
+    """An installation without the publisher directs operators to the
+    wheel.
+    """
+    with patch.dict(
+        in_dict=sys.modules, values={"hackerrank_manifests": None}
+    ):
+        result = CliRunner().invoke(
+            cli=main, args=["manifests", "validate", str(object=tmp_path)]
+        )
+    assert result.exit_code == 1
+    assert "Install hackerrank-manifests" in result.output
+
+
+def test_sync_requires_credentials(tmp_path: Path) -> None:
+    """An empty token fails before any remote request."""
+    manifests = _make_manifests(tmp_path=tmp_path)
+    result = CliRunner().invoke(
+        cli=main,
+        args=["manifests", "sync", str(object=manifests)],
+        env={"HACKERRANK_API_TOKEN": ""},
+    )
+    assert result.exit_code == 1
+    assert "Set HACKERRANK_API_TOKEN" in result.output
+
+
+@pytest.mark.parametrize(
+    argnames=("status_code", "status", "expected"),
+    argvalues=[
+        (200, "active", "Published question 21"),
+        (200, "archived", "only active questions can be synced"),
+        (403, "active", "HackerRank request failed (HTTP 403)"),
+    ],
+)
+def test_sync_manifest(
+    tmp_path: Path,
+    status_code: int,
+    status: str,
+    expected: str,
+) -> None:
+    """Successful and rejected syncs use the released publisher and
+    SDK.
+    """
+    manifests = _make_manifests(tmp_path=tmp_path)
+    with respx.mock(assert_all_called=True) as router:
+        _ = router.get(url=_QUESTION_URL).respond(
+            status_code=status_code,
+            json={
+                "id": "21",
+                "name": "Earlier name",
+                "type": "whiteboard",
+                "status": status,
+            },
+        )
+        if status == "active" and status_code == HTTPStatus.OK:
+            _ = router.put(url=_QUESTION_URL + "/").respond(status_code=204)
+        result = CliRunner().invoke(
+            cli=main,
+            args=["manifests", "sync", str(object=manifests)],
+            env={"HACKERRANK_API_TOKEN": "synthetic-token"},
+        )
+    assert expected in result.output
+    assert result.exit_code == (0 if expected.startswith("Published") else 1)

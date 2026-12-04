@@ -200,3 +200,25 @@ Responses include status, headers and complete JSON data, including empty and
 pending responses.
 
 The complete API commands require ``hackerrank>=2026.11.7``.
+
+Repository manifests
+--------------------
+
+Install the `HackerRank Manifests wheel`_ in the same Python environment as the
+CLI.
+To add it to an existing uv tool installation, use
+``uv tool install hackerrank-cli --with <wheel-url>``.
+
+Validate project files and template references offline::
+
+    hackerrank manifests validate ./interviews
+
+Publish with ``HACKERRANK_API_TOKEN`` set::
+
+    hackerrank manifests sync ./interviews
+
+Pass ``--create-missing`` to bootstrap records and write their IDs to the
+source YAML.
+
+.. _HackerRank Manifests wheel:
+   https://github.com/adamtheturtle/hackerrank-manifests/releases

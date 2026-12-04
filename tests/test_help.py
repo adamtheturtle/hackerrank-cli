@@ -15,6 +15,9 @@ from hackerrank_cli import main
     argvalues=[
         pytest.param([], id="root"),
         pytest.param(["questions"], id="questions"),
+        pytest.param(["manifests"], id="manifests"),
+        pytest.param(["manifests", "validate"], id="manifests-validate"),
+        pytest.param(["manifests", "sync"], id="manifests-sync"),
         pytest.param(["questions", "upload"], id="questions-upload"),
         pytest.param(["questions", "archive"], id="questions-archive"),
         pytest.param(

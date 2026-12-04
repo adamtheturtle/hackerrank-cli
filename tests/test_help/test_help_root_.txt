@@ -8,4 +8,5 @@ Options:
 
 Commands:
   api        Call every documented v3, ATS and SCIM operation.
+  manifests  Validate and publish a repository of YAML declarations.
   questions  Manage project-question starter files and AI prompts.
