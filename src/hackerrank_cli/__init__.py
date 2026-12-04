@@ -19,6 +19,7 @@ from hackerrank.transports import Transport
 from hackerrank.types import QuestionChanges
 
 from hackerrank_cli._api import create_api_cli
+from hackerrank_cli._manifests import create_manifests_cli
 from hackerrank_cli._sources import (
     PreparedSource,
     prepare_source,
@@ -214,6 +215,7 @@ def create_cli(*, transport: Transport | None = None) -> click.Group:
     _ = questions.command()(archive)
     _ = questions.command()(upload)
     cli.add_command(cmd=create_api_cli(transport=transport))
+    cli.add_command(cmd=create_manifests_cli(transport=transport))
     return cli
 
 
