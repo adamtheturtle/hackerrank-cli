@@ -15,7 +15,7 @@ hooks = [
     id = "check-useless-excludes",
     priority = 10,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   }
 ]
 
@@ -27,13 +27,13 @@ hooks = [
     id = "check-added-large-files",
     priority = 30,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "check-case-conflict",
     priority = 40,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "check-executables-have-shebangs",
@@ -45,13 +45,13 @@ hooks = [
     id = "check-merge-conflict",
     priority = 20,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "check-shebang-scripts-are-executable",
     priority = 70,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "check-symlinks",
@@ -63,46 +63,46 @@ hooks = [
     id = "check-json",
     priority = 90,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "check-toml",
 
     priority = 91,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "check-vcs-permalinks",
     priority = 80,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "check-yaml",
 
     priority = 92,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "end-of-file-fixer",
     priority = 100,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "file-contents-sorter",
     files = { glob = "**/spelling_private_dict.txt" },
     priority = 110,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "trailing-whitespace",
     priority = 120,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   }
 ]
 
@@ -114,25 +114,25 @@ hooks = [
     id = "rst-directive-colons",
     priority = 410,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "rst-inline-touching-normal",
     priority = 420,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "text-unicode-replacement-char",
     priority = 430,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "rst-backticks",
     priority = 440,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   }
 ]
 
@@ -149,7 +149,7 @@ hooks = [
 
     priority = 500,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "shellcheck",
@@ -175,7 +175,7 @@ hooks = [
 
     priority = 500,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "shfmt",
@@ -201,7 +201,7 @@ hooks = [
 
     priority = 140,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "pydocstringformatter",
@@ -213,13 +213,13 @@ hooks = [
 
     priority = 150,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "mypy",
     name = "mypy",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev -m mypy",
     language = "system",
@@ -234,7 +234,7 @@ hooks = [
     id = "mypy-docs",
     name = "mypy-docs",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 540,
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --language=python --command=\"mypy\"",
     language = "system",
@@ -249,7 +249,7 @@ hooks = [
     id = "check-manifest",
     name = "check-manifest",
     stages = ["pre-push"],
-    groups = ["fast"],
+    groups = ["fast", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev -m check_manifest --no-build-isolation",
     language = "system",
@@ -260,7 +260,7 @@ hooks = [
     id = "pyright",
     name = "pyright",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev -m pyright .",
     language = "system",
@@ -275,7 +275,7 @@ hooks = [
     id = "pyright-docs",
     name = "pyright-docs",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 540,
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"pyright\"",
     language = "system",
@@ -289,7 +289,7 @@ hooks = [
     id = "pyright-verifytypes",
     name = "pyright-verifytypes",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 530,
     entry = "uv run --locked --group=dev -m pyright --ignoreexternal --verifytypes hackerrank_cli",
     language = "system",
@@ -301,7 +301,7 @@ hooks = [
     id = "ty",
     name = "ty",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev ty check",
     language = "system",
@@ -316,7 +316,7 @@ hooks = [
     id = "ty-docs",
     name = "ty-docs",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 540,
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"ty check\"",
     language = "system",
@@ -330,7 +330,7 @@ hooks = [
     id = "pyrefly",
     name = "pyrefly",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev pyrefly check",
     language = "system",
@@ -345,7 +345,7 @@ hooks = [
     id = "pyrefly-coverage",
     name = "pyrefly coverage",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev pyrefly coverage check --strict --fail-under 100",
     language = "system",
@@ -360,7 +360,7 @@ hooks = [
     id = "pyrefly-docs",
     name = "pyrefly-docs",
     stages = ["pre-push"],
-    groups = ["typecheck"],
+    groups = ["typecheck", "lint-pre-push"],
     priority = 540,
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"pyrefly check\"",
     language = "system",
@@ -380,7 +380,7 @@ hooks = [
 
     priority = 510,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "vulture-docs",
@@ -394,7 +394,7 @@ hooks = [
 
     priority = 510,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "pyroma",
@@ -406,7 +406,7 @@ hooks = [
 
     priority = 510,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "deptry",
@@ -417,7 +417,7 @@ hooks = [
 
     priority = 510,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "pylint",
@@ -425,7 +425,7 @@ hooks = [
     entry = "uv run --locked pylint bin/ src/ tests/ docs/",
     language = "system",
     stages = ["manual"],
-    groups = ["pylint"],
+    groups = ["pylint", "lint-manual"],
     priority = 600,
     pass_filenames = false
 
@@ -436,7 +436,7 @@ hooks = [
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"pylint\"",
     language = "system",
     stages = ["manual"],
-    groups = ["pylint"],
+    groups = ["pylint", "lint-manual"],
     priority = 605,
     types_or = [
       "markdown",
@@ -454,7 +454,7 @@ hooks = [
 
     priority = 160,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "ruff-check-fix-docs",
@@ -468,7 +468,7 @@ hooks = [
 
     priority = 170,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "ruff-format-fix",
@@ -480,7 +480,7 @@ hooks = [
 
     priority = 180,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "ruff-format-fix-docs",
@@ -494,7 +494,7 @@ hooks = [
 
     priority = 190,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "strict-kwargs-fix",
@@ -504,7 +504,7 @@ hooks = [
     types_or = ["python"],
 
     stages = ["pre-commit"],
-    groups = ["fast"],
+    groups = ["fast", "lint-pre-commit"],
     require_serial = true
   },
   {
@@ -515,7 +515,7 @@ hooks = [
     types_or = ["python"],
 
     stages = ["pre-commit"],
-    groups = ["fast"],
+    groups = ["fast", "lint-pre-commit"],
     require_serial = true
   },
   {
@@ -527,7 +527,7 @@ hooks = [
     files = { glob = ["**/*.{rst,md}", ".vale.ini"] },
 
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "snapper",
@@ -541,7 +541,7 @@ hooks = [
     require_serial = true,
 
     stages = ["pre-commit"],
-  groups = ["fast"]},
+  groups = ["fast", "lint-pre-commit"]},
   {
     id = "vale",
     name = "vale",
@@ -554,7 +554,7 @@ hooks = [
     require_serial = true,
 
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "doc8",
@@ -565,7 +565,7 @@ hooks = [
 
     priority = 500,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "interrogate",
@@ -577,7 +577,7 @@ hooks = [
 
     priority = 510,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "interrogate-docs",
@@ -591,7 +591,7 @@ hooks = [
 
     priority = 510,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "pyproject-fmt-fix",
@@ -603,7 +603,7 @@ hooks = [
 
     priority = 200,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "linkcheck",
@@ -612,7 +612,7 @@ hooks = [
     language = "system",
     types_or = ["rst", "markdown"],
     stages = ["manual"],
-    groups = ["docs"],
+    groups = ["docs", "lint-manual"],
     priority = 610,
     pass_filenames = false
 
@@ -624,7 +624,7 @@ hooks = [
     language = "system",
     types_or = ["rst", "markdown"],
     stages = ["manual"],
-    groups = ["docs"],
+    groups = ["docs", "lint-manual"],
     priority = 610,
     pass_filenames = false
 
@@ -635,7 +635,7 @@ hooks = [
     entry = "uv run --locked --group=dev sphinx-build -M html docs/source docs/build -W -d docs/build/.doctrees-html",
     language = "system",
     stages = ["manual"],
-    groups = ["docs"],
+    groups = ["docs", "lint-manual"],
     priority = 610,
     pass_filenames = false
 
@@ -650,7 +650,7 @@ hooks = [
 
     priority = 210,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "zizmor",
@@ -662,7 +662,7 @@ hooks = [
 
     priority = 500,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   },
   {
     id = "sphinx-lint",
@@ -673,7 +673,7 @@ hooks = [
 
     priority = 500,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   }
 ]
 
@@ -689,6 +689,6 @@ hooks = [
     files = { glob = ["pyproject.toml", "uv.lock"] },
     priority = 95,
     stages = ["pre-commit"],
-    groups = ["fast"]
+    groups = ["fast", "lint-pre-commit"]
   }
 ]

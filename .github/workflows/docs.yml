@@ -23,7 +23,8 @@ jobs:
         with:
           version: 0.13.0
           python-version: '3.13'
-      - run: uv run --locked prek run --all-files --stage manual --group docs
+      - run: uv run --locked prek run --all-files --require-group lint-manual --require-group
+          docs
       - run: uv run --locked towncrier build --draft --version unreleased
       - uses: actions/upload-artifact@v7
         with:

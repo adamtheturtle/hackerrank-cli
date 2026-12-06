@@ -32,6 +32,6 @@ jobs:
           version: 0.13.0
           python-version: '3.13'
           enable-cache: true
-      - run: uv run --locked prek run --all-files --no-fail-fast
-      - run: uv run --locked prek run --all-files --no-fail-fast --stage pre-push
-      - run: uv run --locked prek run --all-files --no-fail-fast --stage manual
+      - run: uv run --locked prek run --all-files --no-fail-fast --group lint-pre-commit
+      - run: uv run --locked prek run --all-files --no-fail-fast --group lint-pre-push
+      - run: uv run --locked prek run --all-files --no-fail-fast --group lint-manual
