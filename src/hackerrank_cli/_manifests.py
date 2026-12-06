@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     import hackerrank_manifests.repository
 
 
-def _load_repository(
+def _load_repository(  # noqa: NTR001
     *, root: Path
 ) -> "hackerrank_manifests.repository.Repository":
     """Load the manifest library only when invoking a manifest command."""

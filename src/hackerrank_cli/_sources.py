@@ -24,44 +24,52 @@ def validate_path(path: Path) -> None:
             raise ValueError(msg)
 
 
-def _rules(directory: Path) -> tuple[tuple[Path, GitIgnoreSpec], ...]:
+@dataclass(frozen=True)
+class _IgnoreRule:
+    """A rule set together with the directory it applies to."""
+
+    directory: Path
+    spec: GitIgnoreSpec
+
+
+def _rules(directory: Path) -> list[_IgnoreRule]:
     """Read one directory's ignore rules without following symlinks."""
     ignore_file = directory / ".gitignore"
     if ignore_file.is_symlink():
         validate_path(path=ignore_file)
     if ignore_file.is_file():
-        return (
-            (
-                directory,
-                GitIgnoreSpec.from_lines(
+        return [
+            _IgnoreRule(
+                directory=directory,
+                spec=GitIgnoreSpec.from_lines(
                     lines=ignore_file.read_text(encoding="utf-8").splitlines(),
                 ),
             ),
-        )
-    return ()
+        ]
+    return []
 
 
 def _inherited_rules(
     directory: Path,
-) -> tuple[tuple[Path, GitIgnoreSpec], ...] | None:
+) -> list[_IgnoreRule] | None:
     """Inherit rules from the nearest Git root, or start at the source."""
     for candidate in (directory, *directory.parents):
         if (candidate / ".git").exists():
             bases = [directory]
             while bases[-1] != candidate:
                 bases.append(bases[-1].parent)
-            rules: list[tuple[Path, GitIgnoreSpec]] = []
+            rules: list[_IgnoreRule] = []
             for base in reversed(bases):
                 if _is_ignored(path=base, rules=rules, suffix="/"):
                     return None
                 rules.extend(_rules(directory=base))
-            return tuple(rules)
+            return rules
     return _rules(directory=directory)
 
 
 def _is_ignored(
     path: Path,
-    rules: Sequence[tuple[Path, GitIgnoreSpec]],
+    rules: Sequence[_IgnoreRule],
     *,
     suffix: str,
 ) -> bool:
@@ -69,9 +77,9 @@ def _is_ignored(
     file.
     """
     ignored = False
-    for base, spec in rules:
-        match = spec.check_file(
-            file=path.relative_to(base).as_posix() + suffix
+    for rule in rules:
+        match = rule.spec.check_file(
+            file=path.relative_to(rule.directory).as_posix() + suffix
         )
         if match.include is not None:
             ignored = match.include
@@ -85,15 +93,11 @@ def require_regular_file(path: Path) -> None:
         raise ValueError(msg)
 
 
-def selected_files(
-    directory: Path, excludes: tuple[str, ...]
-) -> tuple[Path, ...]:
+def selected_files(directory: Path, excludes: tuple[str, ...]) -> list[Path]:
     """Select regular files using layered Git ignores and final exclusions."""
     exclusion_spec = GitIgnoreSpec.from_lines(lines=excludes)
 
-    def walk(
-        parent: Path, rules: tuple[tuple[Path, GitIgnoreSpec], ...]
-    ) -> Iterator[Path]:
+    def walk(parent: Path, rules: list[_IgnoreRule]) -> Iterator[Path]:
         """Traverse selected directories without following links."""
         for path in sorted(parent.iterdir()):
             if path.name.casefold() == ".git":
@@ -108,7 +112,7 @@ def selected_files(
             validate_path(path=path)
             if is_directory:
                 yield from walk(
-                    parent=path, rules=(*rules, *_rules(directory=path))
+                    parent=path, rules=[*rules, *_rules(directory=path)]
                 )
             else:
                 require_regular_file(path=path)
@@ -116,13 +120,13 @@ def selected_files(
 
     inherited = _inherited_rules(directory=directory)
     if inherited is None:
-        return ()
-    return tuple(walk(parent=directory, rules=inherited))
+        return []
+    return list(walk(parent=directory, rules=inherited))
 
 
 def _explicit_files(
     *, directory: Path, includes: tuple[Path, ...]
-) -> tuple[Path, ...]:
+) -> list[Path]:
     """Validate exact file paths before using them to stage a project."""
     if len(includes) != len(set(includes)):
         msg = "Duplicate --include paths."
@@ -136,7 +140,7 @@ def _explicit_files(
         if not path.is_file():
             msg = f"Project file must be a regular file: {relative}"
             raise ValueError(msg)
-    return tuple(sorted(includes))
+    return sorted(includes)
 
 
 @dataclass(frozen=True)
@@ -150,7 +154,7 @@ class PreparedSource:
 
 
 @contextmanager
-def prepare_source(
+def prepare_source(  # noqa: NTR001
     *,
     directory: Path | None,
     file: Path | None,
