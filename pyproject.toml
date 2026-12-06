@@ -52,6 +52,7 @@ dev = [
   "mypy-strict-kwargs==2026.10.19",
   "myst-parser==5.2.0",
   "no-defaults==2026.9.1",
+  "no-tuple-returns==2026.12.6",
   "prek==0.5.12",
   "pydocstringformatter==1.0.0",
   "pylint[spelling]==4.1.5",
@@ -111,7 +112,7 @@ lint.ignore = [ "COM812", "CPY001", "D203", "D205", "D213" ]
 lint.explicit-preview-rules = true
 lint.per-file-ignores."tests/*.py" = [ "S101" ]
 lint.unfixable = [ "ERA001" ]
-lint.external = [ "NOD" ]
+lint.external = [ "NOD", "NTR" ]
 lint.flake8-tidy-imports.banned-api."operator.attrgetter".msg = "Use an explicitly typed callable."
 lint.flake8-tidy-imports.banned-api."typing.cast".msg = "Use explicit narrowing or a typed variable."
 lint.pydocstyle.convention = "google"
