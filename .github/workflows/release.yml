@@ -21,8 +21,8 @@ jobs:
           version: 0.13.0
           python-version: '3.13'
       - run: uv run --locked pytest
-      - run: uv run --locked prek run --all-files
-      - run: uv run --locked prek run --all-files --stage pre-push
+      - run: uv run --locked prek run --all-files --group lint-pre-commit
+      - run: uv run --locked prek run --all-files --group lint-pre-push
       - run: uv run --locked sphinx-build -W -b html docs/source docs/build/html
       - run: uv build
       - run: uv run --locked twine check dist/*

@@ -22,6 +22,6 @@ jobs:
           version: 0.13.0
           python-version: '3.13'
       - name: Run repository fixers and checks
-        run: uv run --locked prek run --all-files --stage pre-commit --no-fail-fast
+        run: uv run --locked prek run --all-files --group lint-pre-commit --no-fail-fast
       - uses: autofix-ci/action@v1.3.4
         if: always()
