@@ -24,7 +24,7 @@ def validate_path(*, path: Path) -> None:
             raise ValueError(msg)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class _IgnoreRule:
     """A rule set together with the directory it applies to."""
 
@@ -146,7 +146,7 @@ def _explicit_files(
     return sorted(includes)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class PreparedSource:
     """Validated bytes or an isolated directory for ZIP preparation."""
 
