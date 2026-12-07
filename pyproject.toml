@@ -46,6 +46,7 @@ dev = [
   "doccmd==2026.9.16.1",
   "furo==2025.12.19",
   "hackerrank-manifests==2026.12.6.8",
+  "import-linter==2.17",
   "interrogate==1.7.0",
   "mypy==2.4.1",
   "mypy-pytest-parametrize==2026.10.5.1",
@@ -282,3 +283,22 @@ whitelines = 1
 private_only = true
 per_file_enforcement."tests/**" = "all"
 per_file_enforcement."bin/**" = "all"
+
+[tool.importlinter]
+root_package = "hackerrank_cli"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "source-discovery"
+name = "Source discovery stays independent of the command line and HackerRank SDK"
+type = "forbidden"
+source_modules = [
+  "hackerrank_cli._sources",
+]
+forbidden_modules = [
+  "hackerrank_cli._api",
+  "hackerrank_cli._manifests",
+  "click",
+  "hackerrank",
+  "hackerrank_manifests",
+]
