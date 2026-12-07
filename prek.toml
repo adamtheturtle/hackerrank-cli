@@ -736,3 +736,19 @@ hooks = [
     groups = ["lint-pre-push"]
   }
 ]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "pydoclint",
+    name = "Check Python docstrings",
+    entry = "uv run --locked --group=dev pydoclint src",
+    language = "python",
+    pass_filenames = false,
+    additional_dependencies = ["uv==0.13.10"],
+    stages = ["pre-commit"],
+    files = { glob = ["src/**", "prek.toml", ".pre-commit-config.yaml", "pyproject.toml"] },
+    groups = ["lint-pre-commit"],
+  },
+]
