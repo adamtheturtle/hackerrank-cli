@@ -28,7 +28,7 @@ dependencies = [
   "httpx2>=2.12",
   "pathspec>=1",
 ]
-optional-dependencies.manifests = [ "hackerrank-manifests>=2026.12.4.2" ]
+optional-dependencies.manifests = [ "hackerrank-manifests>=2026.12.6.8" ]
 urls.Documentation = "https://adamtheturtle.github.io/hackerrank-cli/"
 urls.Issues = "https://github.com/adamtheturtle/hackerrank-cli/issues"
 urls.Source = "https://github.com/adamtheturtle/hackerrank-cli"
@@ -45,14 +45,15 @@ dev = [
   "doc8-inline-markup==2026.11.18.3",
   "doccmd==2026.9.16.1",
   "furo==2025.12.19",
-  "hackerrank-manifests==2026.12.4.2",
+  "hackerrank-manifests==2026.12.6.8",
+  "import-linter==2.17",
   "interrogate==1.7.0",
   "mypy==2.4.1",
   "mypy-pytest-parametrize==2026.10.5.1",
   "mypy-strict-kwargs==2026.10.19",
   "myst-parser==5.2.0",
   "no-defaults==2026.9.1",
-  "no-tuple-returns==2026.12.6",
+  "no-tuple-returns==2026.12.7",
   "prek==0.5.12",
   "pydocstringformatter==1.0.0",
   "pylint[spelling]==4.1.5",
@@ -100,7 +101,7 @@ version_scheme = "post-release"
 [tool.uv]
 # Dependabot currently ships uv 0.12.18; CI pins uv separately.
 required-version = ">=0.12.18"
-sources.hackerrank-manifests = { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl" }
+sources.hackerrank-manifests = { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.6.8/hackerrank_manifests-2026.12.6.8-py3-none-any.whl" }
 
 [tool.ruff]
 line-length = 79
@@ -112,7 +113,7 @@ lint.ignore = [ "COM812", "CPY001", "D203", "D205", "D213" ]
 lint.explicit-preview-rules = true
 lint.per-file-ignores."tests/*.py" = [ "S101" ]
 lint.unfixable = [ "ERA001" ]
-lint.external = [ "NOD", "NTR" ]
+lint.external = [ "NOD" ]
 lint.flake8-tidy-imports.banned-api."operator.attrgetter".msg = "Use an explicitly typed callable."
 lint.flake8-tidy-imports.banned-api."typing.cast".msg = "Use explicit narrowing or a typed variable."
 lint.pydocstyle.convention = "google"
@@ -282,6 +283,25 @@ whitelines = 1
 private_only = true
 per_file_enforcement."tests/**" = "all"
 per_file_enforcement."bin/**" = "all"
+
+[tool.importlinter]
+root_package = "hackerrank_cli"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "source-discovery"
+name = "Source discovery stays independent of the command line and HackerRank SDK"
+type = "forbidden"
+source_modules = [
+  "hackerrank_cli._sources",
+]
+forbidden_modules = [
+  "hackerrank_cli._api",
+  "hackerrank_cli._manifests",
+  "click",
+  "hackerrank",
+  "hackerrank_manifests",
+]
 
 [tool.strict_kwargs]
 require_explicit_parameter_kinds = true

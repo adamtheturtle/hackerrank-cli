@@ -8,15 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  pages:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
     steps:
       - run: sudo apt-get update && sudo apt-get install --yes libenchant-2-2 hunspell-en-us
       - uses: actions/checkout@v7
@@ -28,9 +21,21 @@ jobs:
           version: 0.13.0
           python-version: '3.13'
       - run: uv run --locked sphinx-build -W --keep-going -b html docs/source docs/build/html
-      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs/build/html
+
+  deploy:
+    # Keep deployment retryable with the artifact from the successful build.
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/configure-pages@v6
       - id: deployment
         uses: actions/deploy-pages@v5

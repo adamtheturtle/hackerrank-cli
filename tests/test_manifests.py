@@ -12,6 +12,7 @@ from click.testing import CliRunner
 from hackerrank_cli import main
 
 _QUESTION_URL = "https://www.hackerrank.com/x/api/v3/questions/21"
+_USAGE_ERROR = 2
 
 
 def _make_manifests(*, tmp_path: Path) -> Path:
@@ -43,7 +44,7 @@ def test_validate_manifests_offline(tmp_path: Path) -> None:
 
 
 def test_invalid_manifests(tmp_path: Path) -> None:
-    """Validation failure produces a Click error."""
+    """Validation failure preserves the publisher exit status."""
     result = CliRunner().invoke(
         cli=main, args=["manifests", "validate", str(object=tmp_path)]
     )
@@ -73,7 +74,7 @@ def test_sync_requires_credentials(tmp_path: Path) -> None:
         args=["manifests", "sync", str(object=manifests)],
         env={"HACKERRANK_API_TOKEN": ""},
     )
-    assert result.exit_code == 1
+    assert result.exit_code == _USAGE_ERROR
     assert "Set HACKERRANK_API_TOKEN" in result.output
 
 
@@ -114,3 +115,22 @@ def test_sync_manifest(
         )
     assert expected in result.output
     assert result.exit_code == (0 if expected.startswith("Published") else 1)
+
+
+def test_manifests_expose_configured_source_commands() -> None:
+    """The alias forwards commands and options from the installed
+    publisher.
+    """
+    result = CliRunner().invoke(cli=main, args=["manifests", "sync", "--help"])
+
+    assert result.exit_code == 0, result.output
+    assert "--config" in result.output
+    assert "--question-shard" in result.output
+
+
+def test_manifests_with_no_arguments_shows_help() -> None:
+    """Display the publisher's commands when no arguments are passed."""
+    result = CliRunner().invoke(cli=main, args=["manifests"])
+
+    assert result.exit_code == 0, result.output
+    assert "publish-guidelines" in result.output
