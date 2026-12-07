@@ -32,7 +32,7 @@ class _IgnoreRule:
     spec: GitIgnoreSpec
 
 
-def _rules(directory: Path) -> list[_IgnoreRule]:
+def _rules(*, directory: Path) -> list[_IgnoreRule]:
     """Read one directory's ignore rules without following symlinks."""
     ignore_file = directory / ".gitignore"
     if ignore_file.is_symlink():
@@ -50,6 +50,7 @@ def _rules(directory: Path) -> list[_IgnoreRule]:
 
 
 def _inherited_rules(
+    *,
     directory: Path,
 ) -> list[_IgnoreRule] | None:
     """Inherit rules from the nearest Git root, or start at the source."""

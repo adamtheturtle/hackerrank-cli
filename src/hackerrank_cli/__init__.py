@@ -370,6 +370,7 @@ def _project_zip(
 
 
 def _send_upload(
+    *,
     question_id: str,
     archive: bytes,
     retries: int,

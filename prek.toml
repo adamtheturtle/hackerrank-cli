@@ -508,6 +508,18 @@ hooks = [
     require_serial = true
   },
   {
+    id = "strict-kwargs-definitions",
+    name = "strict-kwargs definitions",
+    entry = "uv run --locked --group=dev strict-kwargs check --require-explicit-parameter-kinds",
+    language = "system",
+    files = { glob = "src/**" },
+    types_or = ["python"],
+
+    stages = ["pre-commit"],
+    groups = ["fast"],
+    require_serial = true
+  },
+  {
     id = "no-defaults",
     name = "no-defaults",
     entry = "uv run --locked --group=dev no-defaults",

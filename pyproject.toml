@@ -77,7 +77,7 @@ dev = [
   "sphinx-click==6.2",
   "sphinx-lint==1.0.2",
   "sphinxcontrib-spelling==8.0.2",
-  "strict-kwargs==2026.11.14",
+  "strict-kwargs==2026.12.6",
   "towncrier==26.9",
   "twine==7.0.0",
   "ty==0.0.115",
@@ -282,3 +282,22 @@ whitelines = 1
 private_only = true
 per_file_enforcement."tests/**" = "all"
 per_file_enforcement."bin/**" = "all"
+
+[tool.strict_kwargs]
+# Existing callable contracts retained during the KW003 rollout.
+ignore_definitions = [
+  "src.hackerrank_cli._api.create_api_cli.call",
+  "src.hackerrank_cli._api.create_api_cli.describe",
+  "src.hackerrank_cli._manifests.create_manifests_cli.sync",
+  "src.hackerrank_cli._manifests.create_manifests_cli.validate",
+  "src.hackerrank_cli._set_system_prompt",
+  "src.hackerrank_cli._sources._is_ignored",
+  "src.hackerrank_cli._sources.require_regular_file",
+  "src.hackerrank_cli._sources.selected_files",
+  "src.hackerrank_cli._sources.selected_files.walk",
+  "src.hackerrank_cli._sources.validate_path",
+  "src.hackerrank_cli._validate_source",
+  "src.hackerrank_cli.create_cli.archive",
+  "src.hackerrank_cli.create_cli.set_system_prompt",
+  "src.hackerrank_cli.create_cli.upload",
+]
