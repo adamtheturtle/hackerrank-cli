@@ -154,7 +154,7 @@ class PreparedSource:
 
 
 @contextmanager
-def prepare_source(  # noqa: NTR001
+def prepare_source(
     *,
     directory: Path | None,
     file: Path | None,
