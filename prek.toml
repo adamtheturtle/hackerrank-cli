@@ -516,7 +516,7 @@ hooks = [
     types_or = ["python"],
 
     stages = ["pre-commit"],
-    groups = ["fast"],
+    groups = ["fast", "lint-pre-commit"],
     require_serial = true
   },
   {
