@@ -3,7 +3,6 @@
 import os
 from collections.abc import Callable
 from importlib.machinery import ModuleSpec
-from importlib.util import find_spec
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -38,7 +37,7 @@ def _load_repository(  # noqa: NTR001
 def create_manifests_cli(
     *,
     transport: Transport | None,
-    find_library: Callable[[str], ModuleSpec | None] = find_spec,
+    find_library: Callable[[str], ModuleSpec | None],
 ) -> click.Group:
     """Create the commands for publishing versioned YAML declarations."""
 

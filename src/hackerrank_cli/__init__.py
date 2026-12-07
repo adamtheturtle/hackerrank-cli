@@ -4,6 +4,7 @@ import os
 from collections.abc import Generator
 from contextlib import contextmanager
 from importlib.metadata import version
+from importlib.util import find_spec
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -215,7 +216,9 @@ def create_cli(*, transport: Transport | None = None) -> click.Group:
     _ = questions.command()(archive)
     _ = questions.command()(upload)
     cli.add_command(cmd=create_api_cli(transport=transport))
-    cli.add_command(cmd=create_manifests_cli(transport=transport))
+    cli.add_command(
+        cmd=create_manifests_cli(transport=transport, find_library=find_spec)
+    )
     return cli
 
 
