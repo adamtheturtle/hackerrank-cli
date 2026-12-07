@@ -1,6 +1,0 @@
-Usage: hackerrank manifests validate [OPTIONS] [ROOT]
-
-  Validate manifests and their local files offline.
-
-Options:
-  --help  Show this message and exit.

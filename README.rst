@@ -217,6 +217,10 @@ Publish with ``HACKERRANK_API_TOKEN`` set::
 
     hackerrank manifests sync ./interviews
 
+The ``manifests`` command forwards arguments to ``hackerrank-manifests``,
+including ``--config`` for configured source trees. Run
+``hackerrank manifests --help`` for the publisher's available commands.
+
 Pass ``--create-missing`` to bootstrap records and write their IDs to the
 source YAML.
 
