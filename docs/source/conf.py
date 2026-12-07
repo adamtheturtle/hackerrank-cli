@@ -17,3 +17,5 @@ html_theme_options = {
 spelling_word_list_filename = "../../spelling_private_dict.txt"
 
 extensions = [*extensions, "sphinx.ext.coverage"]
+
+coverage_modules = ["hackerrank_cli"]

@@ -198,6 +198,7 @@ ignore = [ "src/hackerrank_cli/_version.py" ]
 exclude = [ ".venv", "build", "dist", "doccmd_", "src/hackerrank_cli/_version.py" ]
 ignore_names = [
   "author",
+  "coverage_modules",
   "extensions",
   "html_theme",
   "html_theme_options",
