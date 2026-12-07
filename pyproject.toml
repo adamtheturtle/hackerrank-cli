@@ -88,6 +88,7 @@ dev = [
   "zizmor==1.33.1",
 ]
 binary = [ "pyinstaller>=6.12" ]
+format-dedent = [ "format-dedent==0.2.0" ]
 
 [tool.setuptools]
 packages.find.where = [ "src" ]
@@ -101,6 +102,9 @@ version_scheme = "post-release"
 [tool.uv]
 # Dependabot currently ships uv 0.12.18; CI pins uv separately.
 required-version = ">=0.12.18"
+# Remove this source override when the fix ships on PyPI.
+# https://github.com/15r10nk/format-dedent/issues/6
+sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
 sources.hackerrank-manifests = { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.6.8/hackerrank_manifests-2026.12.6.8-py3-none-any.whl" }
 
 [tool.ruff]
