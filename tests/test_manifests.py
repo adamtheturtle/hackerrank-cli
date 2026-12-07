@@ -3,6 +3,7 @@
 import sys
 from http import HTTPStatus
 from pathlib import Path
+from textwrap import dedent
 from unittest.mock import patch
 
 import pytest
@@ -18,14 +19,16 @@ _USAGE_ERROR = 2
 def _make_manifests(*, tmp_path: Path) -> Path:
     """Create one question declaration."""
     _ = (tmp_path / "hackerrank-question.yml").write_text(
-        data="""\
-version: 1
-question_id: '21'
-question_type: whiteboard
-name: Draw a map
-problem_statement: Draw a map of a fictional town.
-recommended_duration: 30
-""",
+        data=dedent(
+            text="""\
+            version: 1
+            question_id: '21'
+            question_type: whiteboard
+            name: Draw a map
+            problem_statement: Draw a map of a fictional town.
+            recommended_duration: 30
+        """
+        ),
         encoding="utf-8",
     )
     return tmp_path
