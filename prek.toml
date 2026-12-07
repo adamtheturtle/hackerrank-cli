@@ -751,14 +751,4 @@ hooks = [
     files = { glob = ["src/**", "prek.toml", ".pre-commit-config.yaml"] },
     groups = ["lint-pre-commit"],
   },
-  {
-    id = "sphinx-coverage",
-    name = "Report Sphinx Python API coverage",
-    entry = "uv run --locked --group=dev sphinx-build -M coverage docs/source docs/build -d docs/build/.doctrees-coverage",
-    language = "python",
-    pass_filenames = false,
-    additional_dependencies = ["uv==0.13.10"],
-    stages = ["manual"],
-    groups = ["docs", "lint-manual"],
-  },
 ]
