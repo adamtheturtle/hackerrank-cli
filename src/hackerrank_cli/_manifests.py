@@ -47,7 +47,7 @@ def create_manifests_cli(*, transport: Transport | None) -> click.Group:
         default=".",
         type=click.Path(path_type=Path, file_okay=False, exists=True),
     )
-    def validate(root: Path) -> None:
+    def validate(*, root: Path) -> None:
         """Validate manifests and their local files offline."""
         repository = _load_repository(root=root)
         click.echo(
@@ -67,7 +67,7 @@ def create_manifests_cli(*, transport: Transport | None) -> click.Group:
         is_flag=True,
         help="Create missing records and write their IDs to YAML.",
     )
-    def sync(root: Path, *, create_missing: bool) -> None:
+    def sync(*, root: Path, create_missing: bool) -> None:
         """Publish questions followed by their interview templates."""
         repository = _load_repository(root=root)
         token = os.environ.get(key="HACKERRANK_API_TOKEN", default="").strip()
