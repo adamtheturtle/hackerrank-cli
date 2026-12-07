@@ -739,6 +739,11 @@ wheels = [
 ]
 
 [[package]]
+name = "format-dedent"
+version = "0.2.0"
+source = { git = "https://github.com/adamtheturtle/format-dedent.git?rev=3cb0f30cf028725f32b8dcd11151e69f997f108e#3cb0f30cf028725f32b8dcd11151e69f997f108e" }
+
+[[package]]
 name = "furo"
 version = "2025.12.19"
 source = { registry = "https://pypi.org/simple" }
@@ -921,6 +926,9 @@ dev = [
     { name = "yamlfix" },
     { name = "zizmor" },
 ]
+format-dedent = [
+    { name = "format-dedent" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -987,6 +995,7 @@ dev = [
     { name = "yamlfix", specifier = "==1.19.1" },
     { name = "zizmor", specifier = "==1.33.1" },
 ]
+format-dedent = [{ name = "format-dedent", git = "https://github.com/adamtheturtle/format-dedent.git?rev=3cb0f30cf028725f32b8dcd11151e69f997f108e" }]
 
 [[package]]
 name = "hackerrank-manifests"
