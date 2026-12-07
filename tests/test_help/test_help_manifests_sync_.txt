@@ -1,7 +1,0 @@
-Usage: hackerrank manifests sync [OPTIONS] [ROOT]
-
-  Publish questions followed by their interview templates.
-
-Options:
-  --create-missing  Create missing records and write their IDs to YAML.
-  --help            Show this message and exit.

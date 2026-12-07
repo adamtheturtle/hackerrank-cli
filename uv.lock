@@ -856,7 +856,7 @@ dev = [
 requires-dist = [
     { name = "click", specifier = ">=8.3,<8.6" },
     { name = "hackerrank", specifier = ">=2026.11.24.2" },
-    { name = "hackerrank-manifests", marker = "extra == 'manifests'", url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl" },
+    { name = "hackerrank-manifests", marker = "extra == 'manifests'", url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.6.8/hackerrank_manifests-2026.12.6.8-py3-none-any.whl" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "httpx2", specifier = ">=2.12" },
     { name = "pathspec", specifier = ">=1" },
@@ -875,7 +875,7 @@ dev = [
     { name = "doc8-inline-markup", specifier = "==2026.11.18.3" },
     { name = "doccmd", specifier = "==2026.9.16.1" },
     { name = "furo", specifier = "==2025.12.19" },
-    { name = "hackerrank-manifests", url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl" },
+    { name = "hackerrank-manifests", url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.6.8/hackerrank_manifests-2026.12.6.8-py3-none-any.whl" },
     { name = "interrogate", specifier = "==1.7.0" },
     { name = "mypy", specifier = "==2.4.1" },
     { name = "mypy-pytest-parametrize", specifier = "==2026.10.5.1" },
@@ -919,8 +919,8 @@ dev = [
 
 [[package]]
 name = "hackerrank-manifests"
-version = "2026.12.4.2"
-source = { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl" }
+version = "2026.12.6.8"
+source = { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.6.8/hackerrank_manifests-2026.12.6.8-py3-none-any.whl" }
 dependencies = [
     { name = "hackerrank" },
     { name = "markdown-it-py" },
@@ -928,7 +928,7 @@ dependencies = [
     { name = "ruamel-yaml" },
 ]
 wheels = [
-    { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl", hash = "sha256:1d532f2542b74fa4fbec7617b749a5d8e778fe89c921c9c62b14e27c49e7ff4e" },
+    { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.6.8/hackerrank_manifests-2026.12.6.8-py3-none-any.whl", hash = "sha256:044ed9ddc726be66432f5902314c04904d9655f96774231d5b831d95dd69969a" },
 ]
 
 [package.metadata]
