@@ -118,7 +118,9 @@ def test_sync_manifest(
 
 
 def test_manifests_expose_configured_source_commands() -> None:
-    """The alias forwards commands and options from the installed publisher."""
+    """The alias forwards commands and options from the installed
+    publisher.
+    """
     result = CliRunner().invoke(cli=main, args=["manifests", "sync", "--help"])
 
     assert result.exit_code == 0, result.output
