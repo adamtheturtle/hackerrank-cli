@@ -29,11 +29,8 @@ def _is_json_object(value: object, /) -> TypeGuard[Mapping[object, object]]:
     return isinstance(value, dict)
 
 
-def test_template_list_and_selected_detail(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_template_list_and_selected_detail() -> None:
     """Default SDK transport preserves template identity and full JSON."""
-    monkeypatch.setenv(name="HACKERRANK_API_TOKEN", value="synthetic")
     base = "https://www.hackerrank.com/x/api/v3/interview_templates"
     templates = [
         {"id": "101", "name": "First", "questions": [201]},
@@ -64,6 +61,7 @@ def test_template_list_and_selected_detail(
                 "--query",
                 '{"limit":2}',
             ],
+            env={"HACKERRANK_API_TOKEN": "synthetic"},
             catch_exceptions=False,
         )
         assert listed.exit_code == 0
@@ -85,6 +83,7 @@ def test_template_list_and_selected_detail(
                 "--path",
                 jsonlib.dumps(obj={"template_id": selected_id}),
             ],
+            env={"HACKERRANK_API_TOKEN": "synthetic"},
             catch_exceptions=False,
         )
     assert shown.exit_code == 0
@@ -131,16 +130,10 @@ class APITransport(Transport):
         )
 
 
-def test_every_documented_operation_is_runnable(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_every_documented_operation_is_runnable(tmp_path: Path) -> None:
     """Cover all 76 operations, including writes, ATS and separate-token
     SCIM.
     """
-    monkeypatch.setenv(name="HACKERRANK_API_TOKEN", value="v3-synthetic")
-    monkeypatch.setenv(
-        name="HACKERRANK_SCIM_API_TOKEN", value="scim-synthetic"
-    )
     body = tmp_path / "body.json"
     _ = body.write_text(data="{}", encoding="utf-8")
     transport = APITransport(
@@ -169,7 +162,15 @@ def test_every_documented_operation_is_runnable(
         ]
         if operation.body_required:
             args.extend(["--body-file", str(object=body)])
-        result = CliRunner().invoke(cli=cli, args=args, catch_exceptions=False)
+        result = CliRunner().invoke(
+            cli=cli,
+            args=args,
+            env={
+                "HACKERRANK_API_TOKEN": "v3-synthetic",
+                "HACKERRANK_SCIM_API_TOKEN": "scim-synthetic",
+            },
+            catch_exceptions=False,
+        )
         assert result.exit_code == 0, result.output
         request = transport.requests[-1]
         assert request[0] == operation.method
@@ -287,9 +288,8 @@ def test_invalid_inputs_fail_before_network(args: list[str]) -> None:
     assert transport.requests == []
 
 
-def test_dry_run_and_stdin_body(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_dry_run_and_stdin_body() -> None:
     """Validate writes offline and preserve exact request body values."""
-    monkeypatch.delenv(name="HACKERRANK_API_TOKEN", raising=False)
     transport = APITransport(status=204, content=b"", fail=False, requests=[])
     cli = create_cli(transport=transport)
     args = [
@@ -304,15 +304,16 @@ def test_dry_run_and_stdin_body(monkeypatch: pytest.MonkeyPatch) -> None:
     dry = CliRunner().invoke(
         cli=cli,
         args=[*args, "--dry-run"],
+        env={"HACKERRANK_API_TOKEN": None},
         input='{"content":""}',
         catch_exceptions=False,
     )
     assert dry.exit_code == 0
     assert transport.requests == []
-    monkeypatch.setenv(name="HACKERRANK_API_TOKEN", value="synthetic-secret")
     saved = CliRunner().invoke(
         cli=cli,
         args=args,
+        env={"HACKERRANK_API_TOKEN": "synthetic-secret"},
         input='{"content":"  line\\r\\n"}',
         catch_exceptions=False,
     )
@@ -324,30 +325,25 @@ def test_dry_run_and_stdin_body(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.mark.parametrize(argnames="credential", argvalues=["", "   "])
-def test_missing_token(
-    credential: str, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_missing_token(credential: str) -> None:
     """Empty and whitespace-only credentials fail without a request."""
-    monkeypatch.setenv(name="HACKERRANK_API_TOKEN", value=credential)
     transport = APITransport(
         status=200, content=b"{}", fail=False, requests=[]
     )
     result = CliRunner().invoke(
         cli=create_cli(transport=transport),
         args=["api", "call", "api_list_all_tests"],
+        env={"HACKERRANK_API_TOKEN": credential},
     )
     assert result.exit_code != 0
     assert transport.requests == []
 
 
 @pytest.mark.parametrize(argnames="failure", argvalues=[False, True])
-def test_api_failures_do_not_print_credentials(
-    *, failure: bool, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_api_failures_do_not_print_credentials(*, failure: bool) -> None:
     """Keep API error bodies and transport exceptions out of command
     output.
     """
-    monkeypatch.setenv(name="HACKERRANK_API_TOKEN", value="synthetic-secret")
     transport = APITransport(
         status=403,
         content=b'{"errors":["synthetic-secret"]}',
@@ -357,6 +353,7 @@ def test_api_failures_do_not_print_credentials(
     result = CliRunner().invoke(
         cli=create_cli(transport=transport),
         args=["api", "call", "api_list_all_tests"],
+        env={"HACKERRANK_API_TOKEN": "synthetic-secret"},
     )
     assert result.exit_code != 0
     assert "synthetic-secret" not in result.output

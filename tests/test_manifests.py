@@ -1,15 +1,14 @@
 """Exercise the manifest commands with synthetic repository content."""
 
-import sys
 from http import HTTPStatus
 from pathlib import Path
-from unittest.mock import patch
 
 import pytest
 import respx
 from click.testing import CliRunner
 
 from hackerrank_cli import main
+from hackerrank_cli._manifests import create_manifests_cli
 
 _QUESTION_URL = "https://www.hackerrank.com/x/api/v3/questions/21"
 
@@ -55,12 +54,10 @@ def test_optional_manifest_library_missing(tmp_path: Path) -> None:
     """An installation without the publisher directs operators to the
     wheel.
     """
-    with patch.dict(
-        in_dict=sys.modules, values={"hackerrank_manifests": None}
-    ):
-        result = CliRunner().invoke(
-            cli=main, args=["manifests", "validate", str(object=tmp_path)]
-        )
+    result = CliRunner().invoke(
+        cli=create_manifests_cli(transport=None, find_library=lambda _: None),
+        args=["validate", str(object=tmp_path)],
+    )
     assert result.exit_code == 1
     assert "Install hackerrank-manifests" in result.output
 

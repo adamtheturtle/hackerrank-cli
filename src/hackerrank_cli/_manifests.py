@@ -1,6 +1,8 @@
 """Add repository manifest publishing commands."""
 
 import os
+from collections.abc import Callable
+from importlib.machinery import ModuleSpec
 from importlib.util import find_spec
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -15,10 +17,10 @@ if TYPE_CHECKING:
 
 
 def _load_repository(  # noqa: NTR001
-    *, root: Path
+    *, root: Path, find_library: Callable[[str], ModuleSpec | None]
 ) -> "hackerrank_manifests.repository.Repository":
     """Load the manifest library only when invoking a manifest command."""
-    if find_spec(name="hackerrank_manifests") is None:
+    if find_library("hackerrank_manifests") is None:
         message = (
             "Install hackerrank-manifests in the same environment. "
             "See https://github.com/adamtheturtle/hackerrank-manifests/releases."
@@ -33,7 +35,11 @@ def _load_repository(  # noqa: NTR001
         raise click.ClickException(message=str(object=error)) from error
 
 
-def create_manifests_cli(*, transport: Transport | None) -> click.Group:
+def create_manifests_cli(
+    *,
+    transport: Transport | None,
+    find_library: Callable[[str], ModuleSpec | None] = find_spec,
+) -> click.Group:
     """Create the commands for publishing versioned YAML declarations."""
 
     @click.group()
@@ -49,7 +55,7 @@ def create_manifests_cli(*, transport: Transport | None) -> click.Group:
     )
     def validate(root: Path) -> None:
         """Validate manifests and their local files offline."""
-        repository = _load_repository(root=root)
+        repository = _load_repository(root=root, find_library=find_library)
         click.echo(
             message=f"Validated {len(repository.questions)} questions and "
             f"{len(repository.templates)} templates."
@@ -69,7 +75,7 @@ def create_manifests_cli(*, transport: Transport | None) -> click.Group:
     )
     def sync(root: Path, *, create_missing: bool) -> None:
         """Publish questions followed by their interview templates."""
-        repository = _load_repository(root=root)
+        repository = _load_repository(root=root, find_library=find_library)
         token = os.environ.get(key="HACKERRANK_API_TOKEN", default="").strip()
         if token == "":
             message = "Set HACKERRANK_API_TOKEN to publish."
