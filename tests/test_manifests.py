@@ -126,3 +126,11 @@ def test_manifests_expose_configured_source_commands() -> None:
     assert result.exit_code == 0, result.output
     assert "--config" in result.output
     assert "--question-shard" in result.output
+
+
+def test_manifests_with_no_arguments_shows_help() -> None:
+    """Display the publisher's commands when no arguments are passed."""
+    result = CliRunner().invoke(cli=main, args=["manifests"])
+
+    assert result.exit_code == 0, result.output
+    assert "publish-guidelines" in result.output

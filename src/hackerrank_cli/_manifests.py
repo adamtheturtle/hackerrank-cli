@@ -24,4 +24,4 @@ def manifests(*, arguments: tuple[str, ...]) -> None:
         main as publisher,
     )
 
-    publisher(argv=arguments or ("--help",))
+    publisher(argv=arguments if bool(arguments) else ("--help",))
