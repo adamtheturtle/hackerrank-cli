@@ -78,7 +78,7 @@ dev = [
   "sphinx-click==6.2",
   "sphinx-lint==1.0.2",
   "sphinxcontrib-spelling==8.0.2",
-  "strict-kwargs==2026.11.14",
+  "strict-kwargs==2026.12.7.post1",
   "towncrier==26.9",
   "twine==7.0.0",
   "ty==0.0.115",
@@ -302,3 +302,7 @@ forbidden_modules = [
   "hackerrank",
   "hackerrank_manifests",
 ]
+
+[tool.strict_kwargs]
+require_explicit_parameter_kinds = true
+definition_paths = [ "src" ]

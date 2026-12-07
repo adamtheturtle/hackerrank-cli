@@ -87,12 +87,12 @@ def create_cli(*, transport: Transport | None = None) -> click.Group:
         help="Retry count delegated to the SDK for this repeatable upload.",
     )
     def upload(  # noqa: PLR0913 - Click command options.
+        *,
         question_id: str,
         directory: Path | None,
         source_file: Path | None,
         exclude: tuple[str, ...],
         retries: int,
-        *,
         configuration_file: Path | None,
         dry_run: bool,
         include: tuple[Path, ...],
@@ -152,12 +152,12 @@ def create_cli(*, transport: Transport | None = None) -> click.Group:
         ),
     )
     def archive(  # noqa: PLR0913 - Click command options.
+        *,
         directory: Path | None,
         source_file: Path | None,
         configuration_file: Path | None,
         exclude: tuple[str, ...],
         output: str,
-        *,
         include: tuple[Path, ...],
     ) -> None:
         """Export a project ZIP without credentials or network access."""
@@ -201,7 +201,7 @@ def create_cli(*, transport: Transport | None = None) -> click.Group:
         help="Validate the prompt without credentials or network access.",
     )
     def set_system_prompt(
-        question_id: str, prompt_file: Path, *, dry_run: bool
+        *, question_id: str, prompt_file: Path, dry_run: bool
     ) -> None:
         """Set the AI system prompt on an existing project question."""
         _set_system_prompt(
@@ -223,9 +223,9 @@ _MAX_PROMPT_LENGTH = 15_000
 
 
 def _set_system_prompt(
+    *,
     question_id: str,
     prompt_file: Path,
-    *,
     dry_run: bool,
     transport: Transport | None,
 ) -> None:
@@ -298,10 +298,10 @@ def _write_system_prompt(
 
 
 def _validate_source(
+    *,
     directory: Path | None,
     source_file: Path | None,
     exclude: tuple[str, ...],
-    *,
     include: tuple[Path, ...],
 ) -> None:
     """Validate the shared archive and upload source options."""
@@ -370,6 +370,7 @@ def _project_zip(
 
 
 def _send_upload(
+    *,
     question_id: str,
     archive: bytes,
     retries: int,
