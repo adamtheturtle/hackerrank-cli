@@ -714,7 +714,7 @@ hooks = [
     entry = "uv run --locked --group=dev no-tuple-returns",
     language = "python",
     additional_dependencies = ["uv==0.13.10"],
-    files = { glob = "src/**" },
+    files = { glob = ["src/**", "docs/**"] },
     types_or = ["python", "pyi"],
     stages = ["pre-commit"],
     groups = ["fast"],
