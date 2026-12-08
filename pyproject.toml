@@ -306,15 +306,19 @@ include_external_packages = true
 id = "source-discovery"
 name = "Source discovery stays independent of the command line and HackerRank SDK"
 type = "forbidden"
+as_packages = false
 source_modules = [
   "hackerrank_cli._sources",
 ]
 forbidden_modules = [
+  "hackerrank_cli",
   "hackerrank_cli._api",
   "hackerrank_cli._manifests",
   "click",
   "hackerrank",
   "hackerrank_manifests",
+  "httpx",
+  "httpx2",
 ]
 
 [tool.strict_kwargs]
