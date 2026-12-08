@@ -319,4 +319,3 @@ forbidden_modules = [
 
 [tool.strict_kwargs]
 select = [ "ALL" ]
-definition_paths = [ "src" ]

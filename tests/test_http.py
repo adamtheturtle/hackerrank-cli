@@ -26,7 +26,7 @@ _URL = (
 )
 
 
-def _archive_bytes(request: httpx.Request) -> bytes:
+def _archive_bytes(*, request: httpx.Request) -> bytes:
     """Validate SDK/HTTPX multipart serialization and return ZIP bytes."""
     assert request.method == "POST"
     assert str(object=request.url) == _URL
@@ -58,14 +58,14 @@ def _archive_bytes(request: httpx.Request) -> bytes:
         b"pass",
     ],
 )
-def test_exact_file_over_httpx(contents: bytes, tmp_path: Path) -> None:
+def test_exact_file_over_httpx(*, contents: bytes, tmp_path: Path) -> None:
     """Binary and text files survive both archive and multipart
     encoding.
     """
     source = tmp_path / "starter.py"
     _ = source.write_bytes(data=contents)
 
-    def upload(request: httpx.Request) -> httpx.Response:
+    def upload(request: httpx.Request, /) -> httpx.Response:
         """Check the only request field and the complete archive."""
         with ZipFile(
             file=BytesIO(initial_bytes=_archive_bytes(request=request))
@@ -96,7 +96,7 @@ def test_exact_file_over_httpx(contents: bytes, tmp_path: Path) -> None:
         assert len(router.calls) == 1
 
 
-def test_directory_and_metadata_over_httpx(tmp_path: Path) -> None:
+def test_directory_and_metadata_over_httpx(*, tmp_path: Path) -> None:
     """Only a file part is sent; title and other metadata remain untouched."""
     source = tmp_path / "project"
     write_files(
@@ -117,7 +117,7 @@ def test_directory_and_metadata_over_httpx(tmp_path: Path) -> None:
     state = {**metadata, "files": {"old.py": b"old"}}
     uploaded = {"main.py": b"pass\r\n", "sub/data.bin": b"\x00\xff"}
 
-    def upload(request: httpx.Request) -> httpx.Response:
+    def upload(request: httpx.Request, /) -> httpx.Response:
         """Apply only the archive payload to the synthetic question
         state.
         """
@@ -161,7 +161,7 @@ def test_directory_and_metadata_over_httpx(tmp_path: Path) -> None:
     ],
 )
 def test_auth_and_nonretryable_failure(
-    status: HTTPStatus, tmp_path: Path
+    *, status: HTTPStatus, tmp_path: Path
 ) -> None:
     """Permanent errors never retry, even with retries enabled."""
     source = tmp_path / "starter.py"
@@ -193,7 +193,7 @@ def test_auth_and_nonretryable_failure(
 @pytest.mark.parametrize(
     argnames="status", argvalues=[429, 500, 502, 503, 504]
 )
-def test_sdk_retry_identical_archive(status: int, tmp_path: Path) -> None:
+def test_sdk_retry_identical_archive(*, status: int, tmp_path: Path) -> None:
     """SDK retries preserve the complete ZIP without re-reading
     sources.
     """
@@ -201,7 +201,7 @@ def test_sdk_retry_identical_archive(status: int, tmp_path: Path) -> None:
     _ = source.write_bytes(data=b"pass\r\n")
     archives: list[bytes] = []
 
-    def upload(request: httpx.Request) -> httpx.Response:
+    def upload(request: httpx.Request, /) -> httpx.Response:
         """Record each payload, fail once, then accept the retry."""
         archives.append(_archive_bytes(request=request))
         if len(archives) == 1:
@@ -234,7 +234,7 @@ def test_sdk_retry_identical_archive(status: int, tmp_path: Path) -> None:
         assert archive.read(name="starter.py") == b"pass\r\n"
 
 
-def test_retry_exhaustion(tmp_path: Path) -> None:
+def test_retry_exhaustion(*, tmp_path: Path) -> None:
     """The CLI respects the SDK attempt limit and reports a safe
     status.
     """
@@ -269,7 +269,7 @@ def test_retry_exhaustion(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     argnames="content", argvalues=[b"not JSON synthetic-secret", b"null"]
 )
-def test_invalid_response(content: bytes, tmp_path: Path) -> None:
+def test_invalid_response(*, content: bytes, tmp_path: Path) -> None:
     """Invalid success bodies are handled without printing response
     data.
     """
@@ -299,7 +299,7 @@ def test_invalid_response(content: bytes, tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(argnames="mode", argvalues=["directory", "file"])
-def test_offline_dry_run(mode: str, tmp_path: Path) -> None:
+def test_offline_dry_run(*, mode: str, tmp_path: Path) -> None:
     """No routes and no token are needed for a dry run."""
     source = tmp_path / "starter.py"
     _ = source.write_text(data="pass")
@@ -330,7 +330,7 @@ def test_http_mock_fails_closed() -> None:
         _ = httpx.get(url="https://www.hackerrank.com/unexpected")
 
 
-def test_network_retry_over_httpx(tmp_path: Path) -> None:
+def test_network_retry_over_httpx(*, tmp_path: Path) -> None:
     """SDK network retries remain enabled without replacing retry
     methods.
     """
@@ -338,7 +338,7 @@ def test_network_retry_over_httpx(tmp_path: Path) -> None:
     _ = source.write_text(data="pass")
     attempts: list[bytes] = []
 
-    def upload(request: httpx.Request) -> httpx.Response:
+    def upload(request: httpx.Request, /) -> httpx.Response:
         """Time out once, then accept the identical retried archive."""
         attempts.append(_archive_bytes(request=request))
         if len(attempts) == 1:
@@ -371,7 +371,7 @@ def test_network_retry_over_httpx(tmp_path: Path) -> None:
     assert first == second
 
 
-def test_timeout_over_default_httpx(tmp_path: Path) -> None:
+def test_timeout_over_default_httpx(*, tmp_path: Path) -> None:
     """Default retries stay disabled and network exception text is
     hidden.
     """

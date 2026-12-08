@@ -34,7 +34,7 @@ def _make_manifests(*, tmp_path: Path) -> Path:
     return tmp_path
 
 
-def test_validate_manifests_offline(tmp_path: Path) -> None:
+def test_validate_manifests_offline(*, tmp_path: Path) -> None:
     """Local validation succeeds without a token."""
     manifests = _make_manifests(tmp_path=tmp_path)
     result = CliRunner().invoke(
@@ -46,7 +46,7 @@ def test_validate_manifests_offline(tmp_path: Path) -> None:
     assert "Validated 1 questions and 0 templates" in result.output
 
 
-def test_invalid_manifests(tmp_path: Path) -> None:
+def test_invalid_manifests(*, tmp_path: Path) -> None:
     """Validation failure preserves the publisher exit status."""
     result = CliRunner().invoke(
         cli=main, args=["manifests", "validate", str(object=tmp_path)]
@@ -55,7 +55,7 @@ def test_invalid_manifests(tmp_path: Path) -> None:
     assert "No HackerRank manifests found" in result.output
 
 
-def test_optional_manifest_library_missing(tmp_path: Path) -> None:
+def test_optional_manifest_library_missing(*, tmp_path: Path) -> None:
     """An installation without the publisher directs operators to the
     wheel.
     """
@@ -69,7 +69,7 @@ def test_optional_manifest_library_missing(tmp_path: Path) -> None:
     assert "Install hackerrank-manifests" in result.output
 
 
-def test_sync_requires_credentials(tmp_path: Path) -> None:
+def test_sync_requires_credentials(*, tmp_path: Path) -> None:
     """An empty token fails before any remote request."""
     manifests = _make_manifests(tmp_path=tmp_path)
     result = CliRunner().invoke(
@@ -90,6 +90,7 @@ def test_sync_requires_credentials(tmp_path: Path) -> None:
     ],
 )
 def test_sync_manifest(
+    *,
     tmp_path: Path,
     status_code: int,
     status: str,

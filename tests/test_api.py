@@ -30,6 +30,7 @@ def _is_json_object(value: object, /) -> TypeGuard[Mapping[object, object]]:
 
 
 def test_template_list_and_selected_detail(
+    *,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Default SDK transport preserves template identity and full JSON."""
@@ -132,7 +133,7 @@ class APITransport(Transport):
 
 
 def test_every_documented_operation_is_runnable(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    *, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Cover all 76 operations, including writes, ATS and separate-token
     SCIM.
@@ -275,7 +276,7 @@ def test_catalogue_help_and_schema_need_no_credentials() -> None:
         ["api", "call", "api_list_all_tests", "--query", '{"bad":{}}'],
     ],
 )
-def test_invalid_inputs_fail_before_network(args: list[str]) -> None:
+def test_invalid_inputs_fail_before_network(*, args: list[str]) -> None:
     """Malformed request inputs never issue a mutation or credential
     lookup.
     """
@@ -287,7 +288,7 @@ def test_invalid_inputs_fail_before_network(args: list[str]) -> None:
     assert transport.requests == []
 
 
-def test_dry_run_and_stdin_body(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_dry_run_and_stdin_body(*, monkeypatch: pytest.MonkeyPatch) -> None:
     """Validate writes offline and preserve exact request body values."""
     monkeypatch.delenv(name="HACKERRANK_API_TOKEN", raising=False)
     transport = APITransport(status=204, content=b"", fail=False, requests=[])
@@ -325,7 +326,7 @@ def test_dry_run_and_stdin_body(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.mark.parametrize(argnames="credential", argvalues=["", "   "])
 def test_missing_token(
-    credential: str, monkeypatch: pytest.MonkeyPatch
+    *, credential: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Empty and whitespace-only credentials fail without a request."""
     monkeypatch.setenv(name="HACKERRANK_API_TOKEN", value=credential)
