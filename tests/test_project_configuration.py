@@ -31,7 +31,7 @@ _NATIVE = (
     ],
 )
 def test_invalid_configuration_is_local(
-    tmp_path: Path, contents: bytes
+    *, tmp_path: Path, contents: bytes
 ) -> None:
     """Malformed native documents fail without credentials or an output
     ZIP.
@@ -65,7 +65,7 @@ def test_invalid_configuration_is_local(
 @pytest.mark.parametrize(argnames="single_file", argvalues=[False, True])
 @pytest.mark.parametrize(argnames="existing", argvalues=[False, True])
 def test_export_upload_and_dry_run(
-    tmp_path: Path, *, single_file: bool, existing: bool
+    *, tmp_path: Path, single_file: bool, existing: bool
 ) -> None:
     """Exports and uploads contain the same configured project files."""
     source = tmp_path / "source"

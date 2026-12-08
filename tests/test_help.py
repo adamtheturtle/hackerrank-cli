@@ -15,9 +15,6 @@ from hackerrank_cli import main
     argvalues=[
         pytest.param([], id="root"),
         pytest.param(["questions"], id="questions"),
-        pytest.param(["manifests"], id="manifests"),
-        pytest.param(["manifests", "validate"], id="manifests-validate"),
-        pytest.param(["manifests", "sync"], id="manifests-sync"),
         pytest.param(["questions", "upload"], id="questions-upload"),
         pytest.param(["questions", "archive"], id="questions-archive"),
         pytest.param(
@@ -27,7 +24,7 @@ from hackerrank_cli import main
     ],
 )
 def test_help(
-    arguments: list[str], file_regression: FileRegressionFixture
+    *, arguments: list[str], file_regression: FileRegressionFixture
 ) -> None:
     """Compare all command help text with reviewed snapshots."""
     result = CliRunner().invoke(
