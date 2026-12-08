@@ -24,7 +24,7 @@ from hackerrank_cli import main
     ],
 )
 def test_help(
-    arguments: list[str], file_regression: FileRegressionFixture
+    *, arguments: list[str], file_regression: FileRegressionFixture
 ) -> None:
     """Compare all command help text with reviewed snapshots."""
     result = CliRunner().invoke(
