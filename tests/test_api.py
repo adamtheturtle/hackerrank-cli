@@ -92,7 +92,7 @@ def test_template_list_and_selected_detail(
     assert parse_api_object(text=shown.output)["data"] == templates[1]
 
 
-@dataclass
+@dataclass(frozen=True)
 class APITransport(Transport):
     """Record complete requests without external API access."""
 
