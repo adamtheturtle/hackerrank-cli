@@ -30,7 +30,9 @@ from hackerrank_cli import main
 def test_help(
     *, arguments: list[str], file_regression: FileRegressionFixture
 ) -> None:
-    """Compare the root, API, and question help with reviewed snapshots."""
+    """Compare the root, API, and question help with reviewed
+    snapshots.
+    """
     result = CliRunner().invoke(
         cli=main,
         args=[*arguments, "--help"],
