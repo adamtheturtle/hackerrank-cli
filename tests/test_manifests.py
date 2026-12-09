@@ -80,7 +80,9 @@ def test_manifest_publisher_import(
     exit_status: int,
     expected: str,
 ) -> None:
-    """Distinguish a missing publisher from a broken publisher on startup."""
+    """Distinguish a missing publisher from a broken publisher on
+    startup.
+    """
     code = dedent(
         text="""\
         import runpy
