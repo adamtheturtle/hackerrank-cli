@@ -13,11 +13,12 @@ def create_manifests_cli(
     """Build the command that delegates to the optional publisher."""
 
     @click.command(
+        name="manifests",
         add_help_option=False,
         context_settings={"ignore_unknown_options": True},
     )
     @click.argument("arguments", nargs=-1, type=click.UNPROCESSED)
-    def manifests(*, arguments: tuple[str, ...]) -> None:
+    def run_manifests(*, arguments: tuple[str, ...]) -> None:
         """Validate and publish a repository of YAML declarations."""
         if find_library("hackerrank_manifests") is None:
             message = (
@@ -27,13 +28,14 @@ def create_manifests_cli(
             raise click.ClickException(message=message)
 
         # Load the optional command only when the user invokes it.
-        from hackerrank_manifests.cli import (  # noqa: PLC0415  # pylint: disable=C0415
+        # pylint: disable-next=import-outside-toplevel
+        from hackerrank_manifests.cli import (  # noqa: PLC0415
             main as publisher,
         )
 
         publisher(argv=arguments if bool(arguments) else ("--help",))
 
-    return manifests
+    return run_manifests
 
 
 manifests: click.Command = create_manifests_cli(find_library=find_spec)
