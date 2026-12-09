@@ -36,4 +36,4 @@ def create_manifests_cli(
     return manifests
 
 
-manifests = create_manifests_cli(find_library=find_spec)
+manifests: click.Command = create_manifests_cli(find_library=find_spec)
