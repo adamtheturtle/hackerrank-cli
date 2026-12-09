@@ -124,8 +124,8 @@ Invalid YAML fails before the CLI writes an archive or uploads it.
   This layer can exclude files re-included by `.gitignore`.
   Later negations in this layer take precedence over its earlier patterns.
   It cannot re-include a file excluded by `.gitignore` or Git metadata.
-- Use repeatable `--include PATH` options with `--directory` to select
-  exact files by paths relative to the project directory.
+- Use repeatable `--include PATH` options with `--directory` to select exact
+  files by paths relative to the project directory.
   This mode includes listed files even when `.gitignore` matches them.
   It accepts only unique paths to regular files inside the project.
   Use `--exclude` only in the default directory selection mode.
@@ -171,10 +171,9 @@ A missing problem statement or duration fails before the update.
 
 ## Complete API access
 
-The `api` command group exposes all 76 documented v3, ATS and SCIM
-operations.
-Use `hackerrank api operations` to list names and `api describe OPERATION`
-to inspect parameters and body schemas.
+The `api` command group exposes all 76 documented v3, ATS and SCIM operations.
+Use `hackerrank api operations` to list names and `api describe OPERATION` to
+inspect parameters and body schemas.
 
 ```console
 hackerrank api call api_list_all_tests --query '{"limit": 10}'
@@ -182,11 +181,9 @@ hackerrank api call api_update_interviewer_note --path '{"interview_id": "123"}'
 ```
 
 `--path` and `--query` accept JSON objects.
-`--body-file` reads a JSON object from a UTF-8 file, or stdin when set to
-`-`.
+`--body-file` reads a JSON object from a UTF-8 file, or stdin when set to `-`.
 Real v3 requests use `HACKERRANK_API_TOKEN`.
-SCIM requests use their own `HACKERRANK_SCIM_API_TOKEN` and provisioning
-host.
+SCIM requests use their own `HACKERRANK_SCIM_API_TOKEN` and provisioning host.
 Dry runs validate requests offline, before reading credentials.
 Responses include status, headers and complete JSON data, including empty and
 pending responses.
@@ -203,9 +200,9 @@ Publish with `HACKERRANK_API_TOKEN` set:
 
     hackerrank manifests sync ./interviews
 
-The `manifests` command forwards arguments to `hackerrank-manifests`,
-including `--config` for configured source trees.
+The `manifests` command forwards arguments to `hackerrank-manifests`, including
+`--config` for configured source trees.
 Run `hackerrank manifests --help` for the publisher's available commands.
 
-Pass `--create-missing` to bootstrap records and write their IDs to the
-source YAML.
+Pass `--create-missing` to bootstrap records and write their IDs to the source
+YAML.
