@@ -28,7 +28,7 @@ type Request = tuple[
 ]
 
 
-@dataclass
+@dataclass(frozen=True)
 class RecordingTransport(Transport):
     """Record SDK requests without connecting to HackerRank."""
 
@@ -97,7 +97,7 @@ def recording_transport(
         ["--version"],
     ],
 )
-def test_help_version(arguments: list[str]) -> None:
+def test_help_version(*, arguments: list[str]) -> None:
     """Help and version never require authentication or a transport."""
     transport = recording_transport(status=200, failure=None)
     result = CliRunner().invoke(
@@ -118,7 +118,7 @@ def test_help_version(arguments: list[str]) -> None:
         ["--file", "example.py", "--exclude", "*.zip"],
     ],
 )
-def test_source_parsing(arguments: list[str]) -> None:
+def test_source_parsing(*, arguments: list[str]) -> None:
     """Exactly one source is required and exclusions apply to
     directories.
     """
@@ -133,7 +133,7 @@ def test_source_parsing(arguments: list[str]) -> None:
     argnames="question_id",
     argvalues=["0", "-1", "../123", "\uff11\uff12\uff13", "123?x", "abc", " "],
 )
-def test_invalid_id(question_id: str, tmp_path: Path) -> None:
+def test_invalid_id(*, question_id: str, tmp_path: Path) -> None:
     """Reject malformed IDs before any transport call."""
     source = tmp_path / "starter.py"
     _ = source.write_text(data="pass\n")
@@ -163,7 +163,7 @@ def test_invalid_id(question_id: str, tmp_path: Path) -> None:
         "pass",
     ],
 )
-def test_exact_file_and_metadata(contents: str, tmp_path: Path) -> None:
+def test_exact_file_and_metadata(*, contents: str, tmp_path: Path) -> None:
     """Send exact text in a project ZIP and preserve all metadata."""
     source = tmp_path / "starter.py"
     _ = source.write_bytes(data=contents.encode(encoding="utf-8"))
@@ -194,7 +194,7 @@ def test_exact_file_and_metadata(contents: str, tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(argnames="key", argvalues=[None, "", "   "])
-def test_missing_key(key: str | None, tmp_path: Path) -> None:
+def test_missing_key(*, key: str | None, tmp_path: Path) -> None:
     """Unset and empty credentials fail without SDK requests."""
     source = tmp_path / "starter.py"
     _ = source.write_text(data="pass\n")
@@ -212,7 +212,7 @@ def test_missing_key(key: str | None, tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     argnames="status", argvalues=[400, 401, 403, 404, 429, 500, 502, 503, 504]
 )
-def test_api_errors_without_retries(status: int, tmp_path: Path) -> None:
+def test_api_errors_without_retries(*, status: int, tmp_path: Path) -> None:
     """Expose safe status messages, with exactly the SDK's one request."""
     source = tmp_path / "starter.py"
     _ = source.write_text(data="pass\n")
@@ -230,7 +230,7 @@ def test_api_errors_without_retries(status: int, tmp_path: Path) -> None:
     assert len(transport.requests) == 1
 
 
-def test_network_failure(tmp_path: Path) -> None:
+def test_network_failure(*, tmp_path: Path) -> None:
     """Transport diagnostics cannot disclose credentials."""
     source = tmp_path / "starter.py"
     _ = source.write_text(data="pass\n")
@@ -250,7 +250,7 @@ def test_network_failure(tmp_path: Path) -> None:
     assert len(transport.requests) == 1
 
 
-def write_files(root: Path, files: dict[str, bytes]) -> None:
+def write_files(*, root: Path, files: dict[str, bytes]) -> None:
     """Create a synthetic source tree."""
     for name, contents in files.items():
         path = root / name
@@ -258,7 +258,7 @@ def write_files(root: Path, files: dict[str, bytes]) -> None:
         _ = path.write_bytes(data=contents)
 
 
-def test_directory_zip_and_metadata(tmp_path: Path) -> None:
+def test_directory_zip_and_metadata(*, tmp_path: Path) -> None:
     """Inspect the prepared ZIP sent through the real SDK."""
     write_files(
         root=tmp_path,
@@ -307,7 +307,7 @@ def test_directory_zip_and_metadata(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     argnames="git_marker", argvalues=["directory", "file", "absent"]
 )
-def test_nested_ignore_precedence(git_marker: str, tmp_path: Path) -> None:
+def test_nested_ignore_precedence(*, git_marker: str, tmp_path: Path) -> None:
     """Check root and nested rules, pruning, and final excludes."""
     root = tmp_path / "repo"
     project = root / "project"
@@ -362,7 +362,7 @@ def test_nested_ignore_precedence(git_marker: str, tmp_path: Path) -> None:
     assert not source.directory.exists()
 
 
-def test_final_exclusion_negations(tmp_path: Path) -> None:
+def test_final_exclusion_negations(*, tmp_path: Path) -> None:
     """Final patterns undo only their own exclusions, never Git
     ignores.
     """
@@ -386,7 +386,7 @@ def test_final_exclusion_negations(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(argnames="mode", argvalues=["file", "directory"])
-def test_offline_dry_run(mode: str, tmp_path: Path) -> None:
+def test_offline_dry_run(*, mode: str, tmp_path: Path) -> None:
     """Select and read sources with no key or transport request."""
     source = tmp_path / "starter.py"
     _ = source.write_text(data="pass\n")
@@ -427,7 +427,7 @@ def test_offline_dry_run(mode: str, tmp_path: Path) -> None:
         if (mode, kind) not in {("file", "empty"), ("file", "invalid-utf8")}
     ],
 )
-def test_input_errors(mode: str, kind: str, tmp_path: Path) -> None:
+def test_input_errors(*, mode: str, kind: str, tmp_path: Path) -> None:
     """Invalid inputs fail before authentication or mutation."""
     source = tmp_path / "source"
     if kind != "missing":
@@ -468,7 +468,7 @@ def test_input_errors(mode: str, kind: str, tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(argnames="retries", argvalues=["-1", "bad"])
-def test_invalid_retries(retries: str, tmp_path: Path) -> None:
+def test_invalid_retries(*, retries: str, tmp_path: Path) -> None:
     """Reject unsupported retry counts before any SDK request."""
     source = tmp_path / "starter.py"
     _ = source.write_text(data="pass")
@@ -489,7 +489,7 @@ def test_invalid_retries(retries: str, tmp_path: Path) -> None:
     assert transport.requests == []
 
 
-def test_httpx2_network_failure(tmp_path: Path) -> None:
+def test_httpx2_network_failure(*, tmp_path: Path) -> None:
     """Supported SDK transports handle either HTTP client's error
     family.
     """

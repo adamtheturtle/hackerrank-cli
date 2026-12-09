@@ -28,7 +28,7 @@ dependencies = [
   "httpx2>=2.12",
   "pathspec>=1",
 ]
-optional-dependencies.manifests = [ "hackerrank-manifests>=2026.12.4.2" ]
+optional-dependencies.manifests = [ "hackerrank-manifests>=2026.12.6.8" ]
 urls.Documentation = "https://adamtheturtle.github.io/hackerrank-cli/"
 urls.Issues = "https://github.com/adamtheturtle/hackerrank-cli/issues"
 urls.Source = "https://github.com/adamtheturtle/hackerrank-cli"
@@ -45,16 +45,18 @@ dev = [
   "doc8-inline-markup==2026.11.18.3",
   "doccmd==2026.9.16.1",
   "furo==2025.12.19",
-  "hackerrank-manifests==2026.12.4.2",
+  "hackerrank-manifests==2026.12.6.8",
+  "import-linter==2.17",
   "interrogate==1.7.0",
   "mypy==2.4.1",
   "mypy-pytest-parametrize==2026.10.5.1",
   "mypy-strict-kwargs==2026.10.19",
   "myst-parser==5.2.0",
   "no-defaults==2026.9.1",
-  "no-tuple-returns==2026.12.6",
+  "no-tuple-returns==2026.12.7",
   "patch-linter==1.0.0",
   "prek==0.5.12",
+  "pydoclint==0.12.0",
   "pydocstringformatter==1.0.0",
   "pylint[spelling]==4.1.5",
   "pylint-per-file-ignores==4.0.0",
@@ -78,7 +80,7 @@ dev = [
   "sphinx-click==6.2",
   "sphinx-lint==1.0.2",
   "sphinxcontrib-spelling==8.0.2",
-  "strict-kwargs==2026.11.14",
+  "strict-kwargs==2026.12.7.post4",
   "towncrier==26.9",
   "twine==7.0.0",
   "ty==0.0.115",
@@ -88,6 +90,7 @@ dev = [
   "zizmor==1.33.1",
 ]
 binary = [ "pyinstaller>=6.12" ]
+format-dedent = [ "format-dedent==0.2.0" ]
 
 [tool.setuptools]
 packages.find.where = [ "src" ]
@@ -101,7 +104,10 @@ version_scheme = "post-release"
 [tool.uv]
 # Dependabot currently ships uv 0.12.18; CI pins uv separately.
 required-version = ">=0.12.18"
-sources.hackerrank-manifests = { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.4.2/hackerrank_manifests-2026.12.4.2-py3-none-any.whl" }
+# Remove this source override when the fix ships on PyPI.
+# https://github.com/15r10nk/format-dedent/issues/6
+sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
+sources.hackerrank-manifests = { url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.6.8/hackerrank_manifests-2026.12.6.8-py3-none-any.whl" }
 
 [tool.ruff]
 line-length = 79
@@ -113,7 +119,7 @@ lint.ignore = [ "COM812", "CPY001", "D203", "D205", "D213" ]
 lint.explicit-preview-rules = true
 lint.per-file-ignores."tests/*.py" = [ "S101" ]
 lint.unfixable = [ "ERA001" ]
-lint.external = [ "NOD", "NTR" ]
+lint.external = [ "NOD" ]
 lint.flake8-tidy-imports.banned-api."operator.attrgetter".msg = "Use an explicitly typed callable."
 lint.flake8-tidy-imports.banned-api."typing.cast".msg = "Use explicit narrowing or a typed variable."
 lint.pydocstyle.convention = "google"
@@ -179,6 +185,15 @@ MESSAGES-CONTROL.per-file-ignores = [
 SPELLING.spelling-dict = "en_US"
 SPELLING.spelling-private-dict-file = "spelling_private_dict.txt"
 SPELLING.spelling-store-unknown-words = "no"
+
+[tool.pydoclint]
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-style-mismatch = true
+check-yield-types = false
+include-stub-files = true
+should-declare-assert-error-if-assert-statement-exists = true
+style = "google"
 
 [tool.interrogate]
 fail-under = 100
@@ -283,3 +298,36 @@ whitelines = 1
 private_only = true
 per_file_enforcement."tests/**" = "all"
 per_file_enforcement."bin/**" = "all"
+
+[tool.importlinter]
+root_package = "hackerrank_cli"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "source-discovery"
+name = "Source discovery stays independent of the command line and HackerRank SDK"
+type = "forbidden"
+as_packages = false
+source_modules = [
+  "hackerrank_cli._sources",
+]
+forbidden_modules = [
+  "hackerrank_cli",
+  "hackerrank_cli._api",
+  "hackerrank_cli._manifests",
+  "click",
+  "hackerrank",
+  "hackerrank_manifests",
+  "httpx",
+  "httpx2",
+]
+
+[tool.strict_kwargs]
+select = [ "ALL" ]
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+  "fixit.rules:NoNamedTuple",
+  "fixit.rules.extra:ExplicitFrozenDataclass",
+]

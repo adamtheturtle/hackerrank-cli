@@ -56,7 +56,7 @@ def create_api_cli(*, transport: Transport | None) -> click.Group:
         click.echo(message=json.dumps(obj=rows, indent=2))
 
     @click.argument("operation")
-    def describe(operation: str) -> None:
+    def describe(*, operation: str) -> None:
         """Show an operation's parameters, body schema and referenced
         definitions.
         """
@@ -99,11 +99,11 @@ def create_api_cli(*, transport: Transport | None) -> click.Group:
         help="Validate without credentials or network access.",
     )
     def call(
+        *,
         operation: str,
         path_json: str,
         query_json: str,
         body_file: TextIO | None,
-        *,
         dry_run: bool,
     ) -> None:
         """Execute OPERATION and print status, headers and complete JSON

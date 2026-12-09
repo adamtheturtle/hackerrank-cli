@@ -90,7 +90,7 @@ def test_template_list_and_selected_detail() -> None:
     assert parse_api_object(text=shown.output)["data"] == templates[1]
 
 
-@dataclass
+@dataclass(frozen=True)
 class APITransport(Transport):
     """Record complete requests without external API access."""
 
@@ -130,7 +130,7 @@ class APITransport(Transport):
         )
 
 
-def test_every_documented_operation_is_runnable(tmp_path: Path) -> None:
+def test_every_documented_operation_is_runnable(*, tmp_path: Path) -> None:
     """Cover all 76 operations, including writes, ATS and separate-token
     SCIM.
     """
@@ -276,7 +276,7 @@ def test_catalogue_help_and_schema_need_no_credentials() -> None:
         ["api", "call", "api_list_all_tests", "--query", '{"bad":{}}'],
     ],
 )
-def test_invalid_inputs_fail_before_network(args: list[str]) -> None:
+def test_invalid_inputs_fail_before_network(*, args: list[str]) -> None:
     """Malformed request inputs never issue a mutation or credential
     lookup.
     """
@@ -325,7 +325,7 @@ def test_dry_run_and_stdin_body() -> None:
 
 
 @pytest.mark.parametrize(argnames="credential", argvalues=["", "   "])
-def test_missing_token(credential: str) -> None:
+def test_missing_token(*, credential: str) -> None:
     """Empty and whitespace-only credentials fail without a request."""
     transport = APITransport(
         status=200, content=b"{}", fail=False, requests=[]

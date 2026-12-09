@@ -11,7 +11,7 @@ from hackerrank_cli import create_cli
 from tests.test_cli import USAGE_ERROR, recording_transport
 
 
-def _entries(contents: bytes) -> dict[str, tuple[bytes, int]]:
+def _entries(*, contents: bytes) -> dict[str, tuple[bytes, int]]:
     """Read file contents and stored permissions from a project ZIP."""
     with ZipFile(file=BytesIO(initial_bytes=contents)) as archive:
         return {
@@ -23,7 +23,7 @@ def _entries(contents: bytes) -> dict[str, tuple[bytes, int]]:
 @pytest.mark.parametrize(argnames="single_file", argvalues=[False, True])
 @pytest.mark.parametrize(argnames="stdout", argvalues=[False, True])
 def test_export_matches_upload(
-    tmp_path: Path, *, single_file: bool, stdout: bool
+    *, tmp_path: Path, single_file: bool, stdout: bool
 ) -> None:
     """Export the same bytes and permissions as an upload, without a
     key.
@@ -85,7 +85,7 @@ def test_export_matches_upload(
         ["--directory", ".", "--include", "example.py", "--exclude", "*.zip"],
     ],
 )
-def test_invalid_source_options(tmp_path: Path, options: list[str]) -> None:
+def test_invalid_source_options(*, tmp_path: Path, options: list[str]) -> None:
     """Reject ambiguous sources before creating an output file."""
     output = tmp_path / "archive.zip"
     result = CliRunner().invoke(
@@ -103,7 +103,7 @@ def test_invalid_source_options(tmp_path: Path, options: list[str]) -> None:
 
 
 @pytest.mark.parametrize(argnames="existing", argvalues=[False, True])
-def test_output_errors(tmp_path: Path, *, existing: bool) -> None:
+def test_output_errors(*, tmp_path: Path, existing: bool) -> None:
     """Do not overwrite an existing file, and report missing parents."""
     source = tmp_path / "starter.py"
     _ = source.write_bytes(data=b"pass\n")
@@ -125,7 +125,7 @@ def test_output_errors(tmp_path: Path, *, existing: bool) -> None:
     assert "Error:" in result.stderr
 
 
-def test_preparation_failure(tmp_path: Path) -> None:
+def test_preparation_failure(*, tmp_path: Path) -> None:
     """An empty selection leaves no archive behind."""
     source = tmp_path / "empty"
     source.mkdir()
@@ -147,7 +147,7 @@ def test_preparation_failure(tmp_path: Path) -> None:
     assert output.exists() is False
 
 
-def test_explicit_file_selection(tmp_path: Path) -> None:
+def test_explicit_file_selection(*, tmp_path: Path) -> None:
     """Archive, dry run, and upload agree on the exact files without
     Git.
     """
@@ -215,7 +215,7 @@ def test_explicit_file_selection(tmp_path: Path) -> None:
     ],
 )
 def test_invalid_explicit_paths(
-    tmp_path: Path, includes: list[str], message: str
+    *, tmp_path: Path, includes: list[str], message: str
 ) -> None:
     """Reject unsupported paths before emitting ZIP bytes."""
     solution = tmp_path / "solution.py"

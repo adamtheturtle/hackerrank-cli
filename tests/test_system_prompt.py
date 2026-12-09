@@ -32,7 +32,9 @@ _QUESTION: dict[str, JSONValue] = {
     argvalues=["", "  Give hints.\r\nDo not solve.  ", "🐢" * 15_000],
     ids=["empty", "multiline", "unicode-limit"],
 )
-def test_prompt_update_preserves_metadata(tmp_path: Path, prompt: str) -> None:
+def test_prompt_update_preserves_metadata(
+    *, tmp_path: Path, prompt: str
+) -> None:
     """Empty files clear prompts; exact text survives a full update."""
     prompt_file = tmp_path / "prompt.txt"
     _ = prompt_file.write_bytes(data=prompt.encode(encoding="utf-8"))
@@ -77,7 +79,7 @@ def test_prompt_update_preserves_metadata(tmp_path: Path, prompt: str) -> None:
     ids=["invalid-utf8", "overlong"],
 )
 def test_invalid_prompt_is_local(
-    tmp_path: Path, contents: bytes, message: str
+    *, tmp_path: Path, contents: bytes, message: str
 ) -> None:
     """Validate before reading credentials or making a request."""
     prompt_file = tmp_path / "prompt.txt"
@@ -99,7 +101,7 @@ def test_invalid_prompt_is_local(
         assert len(router.calls) == 0
 
 
-def test_prompt_dry_run(tmp_path: Path) -> None:
+def test_prompt_dry_run(*, tmp_path: Path) -> None:
     """Dry runs do not need an API token or expose prompt contents."""
     prompt_file = tmp_path / "prompt.txt"
     _ = prompt_file.write_text(data="Private instructions", encoding="utf-8")
@@ -126,7 +128,7 @@ def test_prompt_dry_run(tmp_path: Path) -> None:
     argvalues=["code", "whiteboard", "mcq", "future_type"],
 )
 def test_nonproject_question_is_not_updated(
-    tmp_path: Path, question_type: str
+    *, tmp_path: Path, question_type: str
 ) -> None:
     """Other question types must not be mutated."""
     prompt_file = tmp_path / "prompt.txt"
@@ -152,7 +154,7 @@ def test_nonproject_question_is_not_updated(
 
 
 @pytest.mark.parametrize(argnames="status", argvalues=[403, 500])
-def test_prompt_errors_omit_secrets(tmp_path: Path, status: int) -> None:
+def test_prompt_errors_omit_secrets(*, tmp_path: Path, status: int) -> None:
     """Failed writes are reported without API response data or retries."""
     prompt_file = tmp_path / "prompt.txt"
     _ = prompt_file.write_text(data="Hints", encoding="utf-8")
@@ -181,7 +183,7 @@ def test_prompt_errors_omit_secrets(tmp_path: Path, status: int) -> None:
 @pytest.mark.parametrize(
     argnames="question_id", argvalues=["0", "invalid", "\uff11\uff12\uff13"]
 )
-def test_invalid_question_id(tmp_path: Path, question_id: str) -> None:
+def test_invalid_question_id(*, tmp_path: Path, question_id: str) -> None:
     """Invalid target IDs fail without a request."""
     prompt_file = tmp_path / "prompt.txt"
     _ = prompt_file.write_text(data="Hints", encoding="utf-8")
@@ -204,7 +206,7 @@ def test_invalid_question_id(tmp_path: Path, question_id: str) -> None:
 @pytest.mark.parametrize(
     argnames="failure", argvalues=["transport", "response"]
 )
-def test_prompt_request_failure(tmp_path: Path, failure: str) -> None:
+def test_prompt_request_failure(*, tmp_path: Path, failure: str) -> None:
     """Network failures and invalid success responses have safe
     diagnostics.
     """
@@ -240,7 +242,9 @@ def test_prompt_request_failure(tmp_path: Path, failure: str) -> None:
     argnames="missing",
     argvalues=[None, "problem_statement", "recommended_duration"],
 )
-def test_sparse_question_metadata(tmp_path: Path, missing: str | None) -> None:
+def test_sparse_question_metadata(
+    *, tmp_path: Path, missing: str | None
+) -> None:
     """Require a statement and duration while preserving absent optional
     data.
     """

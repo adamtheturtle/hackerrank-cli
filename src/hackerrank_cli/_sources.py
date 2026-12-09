@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from pathspec import GitIgnoreSpec
 
 
-def validate_path(path: Path) -> None:
+def validate_path(*, path: Path) -> None:
     """Reject symlinks in the path and its ancestors before resolving
     it.
     """
@@ -24,7 +24,7 @@ def validate_path(path: Path) -> None:
             raise ValueError(msg)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class _IgnoreRule:
     """A rule set together with the directory it applies to."""
 
@@ -32,7 +32,7 @@ class _IgnoreRule:
     spec: GitIgnoreSpec
 
 
-def _rules(directory: Path) -> list[_IgnoreRule]:
+def _rules(*, directory: Path) -> list[_IgnoreRule]:
     """Read one directory's ignore rules without following symlinks."""
     ignore_file = directory / ".gitignore"
     if ignore_file.is_symlink():
@@ -50,6 +50,7 @@ def _rules(directory: Path) -> list[_IgnoreRule]:
 
 
 def _inherited_rules(
+    *,
     directory: Path,
 ) -> list[_IgnoreRule] | None:
     """Inherit rules from the nearest Git root, or start at the source."""
@@ -68,9 +69,9 @@ def _inherited_rules(
 
 
 def _is_ignored(
+    *,
     path: Path,
     rules: Sequence[_IgnoreRule],
-    *,
     suffix: str,
 ) -> bool:
     """Apply the last matching rule from the deepest matching ignore
@@ -86,18 +87,20 @@ def _is_ignored(
     return ignored
 
 
-def require_regular_file(path: Path) -> None:
+def require_regular_file(*, path: Path) -> None:
     """Reject devices, pipes, and other special files before reading."""
     if not stat.S_ISREG(path.stat().st_mode):
         msg = f"Only regular files are supported: {path}"
         raise ValueError(msg)
 
 
-def selected_files(directory: Path, excludes: tuple[str, ...]) -> list[Path]:
+def selected_files(
+    *, directory: Path, excludes: tuple[str, ...]
+) -> list[Path]:
     """Select regular files using layered Git ignores and final exclusions."""
     exclusion_spec = GitIgnoreSpec.from_lines(lines=excludes)
 
-    def walk(parent: Path, rules: list[_IgnoreRule]) -> Iterator[Path]:
+    def walk(*, parent: Path, rules: list[_IgnoreRule]) -> Iterator[Path]:
         """Traverse selected directories without following links."""
         for path in sorted(parent.iterdir()):
             if path.name.casefold() == ".git":
@@ -143,7 +146,7 @@ def _explicit_files(
     return sorted(includes)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class PreparedSource:
     """Validated bytes or an isolated directory for ZIP preparation."""
 
@@ -154,7 +157,7 @@ class PreparedSource:
 
 
 @contextmanager
-def prepare_source(  # noqa: NTR001
+def prepare_source(
     *,
     directory: Path | None,
     file: Path | None,
