@@ -14,6 +14,10 @@ from hackerrank_cli import main
     argnames="arguments",
     argvalues=[
         pytest.param([], id="root"),
+        pytest.param(["api"], id="api"),
+        pytest.param(["api", "call"], id="api-call"),
+        pytest.param(["api", "describe"], id="api-describe"),
+        pytest.param(["api", "operations"], id="api-operations"),
         pytest.param(["questions"], id="questions"),
         pytest.param(["questions", "upload"], id="questions-upload"),
         pytest.param(["questions", "archive"], id="questions-archive"),
@@ -26,7 +30,7 @@ from hackerrank_cli import main
 def test_help(
     *, arguments: list[str], file_regression: FileRegressionFixture
 ) -> None:
-    """Compare all command help text with reviewed snapshots."""
+    """Compare the root, API, and question help with reviewed snapshots."""
     result = CliRunner().invoke(
         cli=main,
         args=[*arguments, "--help"],
