@@ -81,7 +81,6 @@ dev = [
   "sphinxcontrib-spelling==8.0.2",
   "strict-kwargs==2026.12.7.post4",
   "towncrier==26.9",
-  "twine==7.0.0",
   "ty==0.0.115",
   "vale==3.29.0.0",
   "vulture==2.16",

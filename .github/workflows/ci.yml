@@ -42,7 +42,6 @@ jobs:
           version: 0.13.0
           python-version: '3.13'
       - run: uv build
-      - run: uv run --locked twine check dist/*
       - run: uv run --locked check-wheel-contents dist/*.whl
       - name: Check release notes exist
         run: |

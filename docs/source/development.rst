@@ -25,7 +25,6 @@ It does not import private SDK helpers or install an unreleased Git dependency.
    uv run prek run --all-files --stage pre-push
    uv run sphinx-build -W --keep-going -b html docs/source docs/build/html
    uv build
-   uv run twine check dist/*
    uv run check-wheel-contents dist/*.whl
 
 Tests use the real SDK with its public ``Transport`` interface and default
