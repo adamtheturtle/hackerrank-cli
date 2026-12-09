@@ -146,7 +146,6 @@ hooks = [
     language = "python",
     additional_dependencies = ["uv==0.13.10"],
     types = ["python"],
-    files = { glob = ["tests/**/*.py", "conftest.py"] },
     stages = ["pre-commit"],
     groups = ["lint-pre-commit"],
   },
