@@ -55,6 +55,8 @@ jobs:
           cd /tmp
           /tmp/hackerrank-wheel/bin/hackerrank --help
           /tmp/hackerrank-wheel/bin/hackerrank --version
+          /tmp/hackerrank-wheel/bin/hackerrank manifests --help
           /tmp/hackerrank-wheel/bin/python -m hackerrank_cli questions upload --help
       - run: docker build -t hackerrank-cli .
       - run: docker run --rm hackerrank-cli --help
+      - run: docker run --rm hackerrank-cli manifests --help
