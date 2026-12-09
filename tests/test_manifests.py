@@ -9,7 +9,6 @@ import respx
 from click.testing import CliRunner
 
 from hackerrank_cli import main
-from hackerrank_cli._manifests import create_manifests_cli
 
 _QUESTION_URL = "https://www.hackerrank.com/x/api/v3/questions/21"
 _USAGE_ERROR = 2
@@ -54,18 +53,6 @@ def test_invalid_manifests(*, tmp_path: Path) -> None:
     assert "No HackerRank manifests found" in result.output
 
 
-def test_optional_manifest_library_missing(*, tmp_path: Path) -> None:
-    """An installation without the publisher directs operators to the
-    wheel.
-    """
-    result = CliRunner().invoke(
-        cli=create_manifests_cli(find_library=lambda _, /: None),
-        args=["validate", str(object=tmp_path)],
-    )
-    assert result.exit_code == 1
-    assert "Install hackerrank-manifests" in result.output
-
-
 def test_sync_requires_credentials(*, tmp_path: Path) -> None:
     """An empty token fails before any remote request."""
     manifests = _make_manifests(tmp_path=tmp_path)
@@ -82,7 +69,7 @@ def test_sync_requires_credentials(*, tmp_path: Path) -> None:
     argnames=("status_code", "status", "expected"),
     argvalues=[
         (200, "active", "Published question 21"),
-        (200, "archived", "only active questions can be synced"),
+        (200, "archived", "21 has status 'archived'"),
         (403, "active", "HackerRank request failed (HTTP 403)"),
     ],
 )

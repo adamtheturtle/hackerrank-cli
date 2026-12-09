@@ -103,6 +103,7 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then executable="$executable.exe"; fi
           "$executable" --help
           "$executable" --version
+          "$executable" manifests --help
           "$executable" questions upload --help
       - name: Notarize macOS binary
         if: runner.os == 'macOS' && inputs.notarize
