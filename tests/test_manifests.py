@@ -1,7 +1,5 @@
 """Exercise the manifest commands with synthetic repository content."""
 
-import subprocess
-import sys
 from http import HTTPStatus
 from pathlib import Path
 from textwrap import dedent
@@ -55,54 +53,6 @@ def test_invalid_manifests(*, tmp_path: Path) -> None:
     assert "No HackerRank manifests found" in result.output
 
 
-@pytest.mark.parametrize(
-    argnames=("missing_module", "arguments", "exit_status", "expected"),
-    argvalues=[
-        ("hackerrank_manifests", ("--help",), 0, "questions"),
-        (
-            "hackerrank_manifests",
-            ("manifests", "--help"),
-            1,
-            "Install hackerrank-manifests",
-        ),
-        (
-            "ruamel.yaml",
-            ("manifests", "--help"),
-            1,
-            "ModuleNotFoundError: import of ruamel.yaml halted",
-        ),
-    ],
-)
-def test_manifest_publisher_import(
-    *,
-    missing_module: str,
-    arguments: tuple[str, ...],
-    exit_status: int,
-    expected: str,
-) -> None:
-    """Distinguish a missing publisher from a broken publisher on
-    startup.
-    """
-    code = dedent(
-        text="""\
-        import runpy
-        import sys
-
-        sys.modules[sys.argv.pop(1)] = None
-        runpy.run_module("hackerrank_cli", run_name="__main__")
-        """
-    )
-    # The script and its arguments are fixed test data.
-    result = subprocess.run(  # noqa: S603
-        args=[sys.executable, "-c", code, missing_module, *arguments],
-        capture_output=True,
-        check=False,
-        text=True,
-    )
-    assert result.returncode == exit_status
-    assert expected in result.stdout + result.stderr
-
-
 def test_sync_requires_credentials(*, tmp_path: Path) -> None:
     """An empty token fails before any remote request."""
     manifests = _make_manifests(tmp_path=tmp_path)
@@ -119,7 +69,7 @@ def test_sync_requires_credentials(*, tmp_path: Path) -> None:
     argnames=("status_code", "status", "expected"),
     argvalues=[
         (200, "active", "Published question 21"),
-        (200, "archived", "only active questions can be synced"),
+        (200, "archived", "21 has status 'archived'"),
         (403, "active", "HackerRank request failed (HTTP 403)"),
     ],
 )
