@@ -1,8 +1,27 @@
 """Expose the standalone manifest publisher inside the HackerRank CLI."""
 
-from importlib.util import find_spec
-
 import click
+
+try:
+    from hackerrank_manifests import cli as _publisher
+except ModuleNotFoundError as error:
+    if error.name != "hackerrank_manifests":
+        raise
+
+    def _publish(*, argv: tuple[str, ...]) -> None:
+        """Report that the manifest publisher needs to be installed."""
+        del argv
+        message = (
+            "Install hackerrank-manifests in the same environment. "
+            "See https://github.com/adamtheturtle/hackerrank-manifests/releases."
+        )
+        raise click.ClickException(message=message)
+
+else:
+
+    def _publish(*, argv: tuple[str, ...]) -> None:
+        """Run the installed manifest publisher."""
+        _publisher.main(argv=argv)
 
 
 @click.command(
@@ -12,16 +31,4 @@ import click
 @click.argument("arguments", nargs=-1, type=click.UNPROCESSED)
 def manifests(*, arguments: tuple[str, ...]) -> None:
     """Validate and publish a repository of YAML declarations."""
-    if find_spec(name="hackerrank_manifests") is None:
-        message = (
-            "Install hackerrank-manifests in the same environment. "
-            "See https://github.com/adamtheturtle/hackerrank-manifests/releases."
-        )
-        raise click.ClickException(message=message)
-
-    # Load the optional command only when the user invokes it.
-    from hackerrank_manifests.cli import (  # noqa: PLC0415  # pylint: disable=C0415
-        main as publisher,
-    )
-
-    publisher(argv=arguments if bool(arguments) else ("--help",))
+    _publish(argv=arguments if bool(arguments) else ("--help",))

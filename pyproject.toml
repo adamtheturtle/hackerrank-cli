@@ -265,6 +265,7 @@ ini_options.beartype_tests = true
 run.source = [ "hackerrank_cli" ]
 run.omit = [ "src/hackerrank_cli/__main__.py", "src/hackerrank_cli/_version.py" ]
 run.branch = true
+run.patch = [ "subprocess" ]
 report.fail_under = 100
 report.show_missing = true
 
