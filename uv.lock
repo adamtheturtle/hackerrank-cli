@@ -940,7 +940,7 @@ format-dedent = [
 requires-dist = [
     { name = "click", specifier = ">=8.3,<8.6" },
     { name = "hackerrank", specifier = ">=2026.11.24.2" },
-    { name = "hackerrank-manifests", specifier = ">=2026.12.7.1" },
+    { name = "hackerrank-manifests", specifier = ">=2026.12.9.2" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "httpx2", specifier = ">=2.12" },
     { name = "pathspec", specifier = ">=1" },
@@ -1005,17 +1005,18 @@ format-dedent = [{ name = "format-dedent", git = "https://github.com/adamtheturt
 
 [[package]]
 name = "hackerrank-manifests"
-version = "2026.12.8.1"
+version = "2026.12.9.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "click" },
     { name = "hackerrank" },
     { name = "markdown-it-py" },
     { name = "pydantic" },
     { name = "ruamel-yaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/86/10/5d144c6d43ca96a70b0a61bfe10e2ec5ad874bafcdd2fe884335697eb978/hackerrank_manifests-2026.12.8.1.tar.gz", hash = "sha256:eb4733ee5083461c4f1836c3498d3c09b3e2562eacc2779851f24a307fb3d18c", size = 127348, upload-time = "2026-12-08T21:32:58.983Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5a/12/30d426276874755ce67fa1e6ca0403472f3b9eda72878010106158b46d60/hackerrank_manifests-2026.12.9.2.tar.gz", hash = "sha256:645092b93616f8d58152dfecca39993333f9b2bd4755cbe7a6a4138d220fe2ad", size = 131530, upload-time = "2026-12-09T18:43:40.151Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/d5/8556291e9b51a0866b29672e0fbd062c6032ff811c3c9e3de84a991f0706/hackerrank_manifests-2026.12.8.1-py3-none-any.whl", hash = "sha256:27fa8393bd5f7a222b28fd22d50626805ccf99d7dcc796928ecd50938e8901ae", size = 35712, upload-time = "2026-12-08T21:32:57.935Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/19/e6b393dedb46891bf55878807b1a5b3449424d04f8d1a83cdc14e3a51964/hackerrank_manifests-2026.12.9.2-py3-none-any.whl", hash = "sha256:38f482171fa214f848351202395e6083b3f158a849f891af1eb290916588a6c2", size = 36573, upload-time = "2026-12-09T18:43:39.109Z" },
 ]
 
 [[package]]
