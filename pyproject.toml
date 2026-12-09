@@ -5,8 +5,8 @@ requires = [ "setuptools>=77", "setuptools-scm>=8.1" ]
 [project]
 name = "hackerrank-cli"
 description = "Upload starter files to existing HackerRank project questions."
-readme.content-type = "text/x-rst"
-readme.file = "README.rst"
+readme.content-type = "text/markdown"
+readme.file = "README.md"
 keywords = [ "cli", "hackerrank", "starter-code" ]
 license = "MIT"
 authors = [ { name = "Adam Dangoor", email = "adamdangoor@gmail.com" } ]

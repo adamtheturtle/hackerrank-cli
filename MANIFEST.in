@@ -1,4 +1,4 @@
-include LICENSE README.rst
+include LICENSE README.md
 recursive-include src *.py *.typed
 recursive-include docs *.rst *.md *.py
 recursive-include newsfragments *
