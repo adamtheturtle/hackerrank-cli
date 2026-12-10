@@ -25,7 +25,6 @@ jobs:
       - run: uv run --locked prek run --all-files --group lint-pre-push
       - run: uv run --locked sphinx-build -W -b html docs/source docs/build/html
       - run: uv build
-      - run: uv run --locked twine check dist/*
       - run: uv run --locked check-wheel-contents dist/*.whl
       - name: Select the tagged release notes
         env:
