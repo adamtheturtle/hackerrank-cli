@@ -208,12 +208,12 @@ Validate project files and template references offline::
 
     hackerrank manifests validate ./interviews
 
-Publish with ``HACKERRANK_API_TOKEN`` set::
+Publish the targets in your TOML configuration with
+``HACKERRANK_API_TOKEN`` set::
 
-    hackerrank manifests sync ./interviews
+    hackerrank manifests sync ./interviews --config ./interviews/publishing.toml
 
-The ``manifests`` command forwards arguments to ``hackerrank-manifests``,
-including ``--config`` for configured source trees.
+The ``manifests`` command forwards arguments to ``hackerrank-manifests``.
 Run ``hackerrank manifests --help`` for the publisher's available commands.
 
 Pass ``--create-missing`` to bootstrap records and write their IDs to the

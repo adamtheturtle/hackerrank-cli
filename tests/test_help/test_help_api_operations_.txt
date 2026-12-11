@@ -1,0 +1,6 @@
+Usage: hackerrank api operations [OPTIONS]
+
+  List operation names, methods, paths and summaries without credentials.
+
+Options:
+  --help  Show this message and exit.
