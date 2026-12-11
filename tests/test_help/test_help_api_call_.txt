@@ -1,0 +1,10 @@
+Usage: hackerrank api call [OPTIONS] OPERATION
+
+  Execute OPERATION and print status, headers and complete JSON data.
+
+Options:
+  --path TEXT           JSON object of path parameters.
+  --query TEXT          JSON object of query fields; arrays use CSV encoding.
+  --body-file FILENAME  JSON request body file, or - for stdin.
+  --dry-run             Validate without credentials or network access.
+  --help                Show this message and exit.
