@@ -1,0 +1,6 @@
+Usage: hackerrank api describe [OPTIONS] OPERATION
+
+  Show an operation's parameters, body schema and referenced definitions.
+
+Options:
+  --help  Show this message and exit.

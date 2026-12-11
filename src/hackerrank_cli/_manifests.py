@@ -11,4 +11,7 @@ from hackerrank_manifests.cli import main as publish_manifests
 @click.argument("arguments", nargs=-1, type=click.UNPROCESSED)
 def manifests(*, arguments: tuple[str, ...]) -> None:
     """Validate and publish a repository of YAML declarations."""
-    publish_manifests(argv=arguments if bool(arguments) else ("--help",))
+    _ = publish_manifests.main(
+        args=arguments if bool(arguments) else ("--help",),
+        prog_name=click.get_current_context().command_path,
+    )

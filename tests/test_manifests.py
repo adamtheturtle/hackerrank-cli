@@ -12,10 +12,11 @@ from hackerrank_cli import main
 
 _QUESTION_URL = "https://www.hackerrank.com/x/api/v3/questions/21"
 _USAGE_ERROR = 2
+_CONFIG_NAME = "publishing.toml"
 
 
 def _make_manifests(*, tmp_path: Path) -> Path:
-    """Create one question declaration."""
+    """Create a question and its publication configuration."""
     _ = (tmp_path / "hackerrank-question.yml").write_text(
         data=dedent(
             text="""\
@@ -26,6 +27,18 @@ def _make_manifests(*, tmp_path: Path) -> Path:
             problem_statement: Draw a map of a fictional town.
             recommended_duration: 30
         """
+        ),
+        encoding="utf-8",
+    )
+    _ = (tmp_path / _CONFIG_NAME).write_text(
+        data=dedent(
+            text="""\
+            source_directory = "."
+            guideline_directory = "notes"
+            language_workspaces = "workspaces.yml"
+            [publication]
+            standalone_questions = ["hackerrank-question.yml"]
+            """
         ),
         encoding="utf-8",
     )
@@ -58,7 +71,13 @@ def test_sync_requires_credentials(*, tmp_path: Path) -> None:
     manifests = _make_manifests(tmp_path=tmp_path)
     result = CliRunner().invoke(
         cli=main,
-        args=["manifests", "sync", str(object=manifests)],
+        args=[
+            "manifests",
+            "sync",
+            str(object=manifests),
+            "--config",
+            str(object=manifests / _CONFIG_NAME),
+        ],
         env={"HACKERRANK_API_TOKEN": ""},
     )
     assert result.exit_code == _USAGE_ERROR
@@ -98,7 +117,13 @@ def test_sync_manifest(
             _ = router.put(url=_QUESTION_URL + "/").respond(status_code=204)
         result = CliRunner().invoke(
             cli=main,
-            args=["manifests", "sync", str(object=manifests)],
+            args=[
+                "manifests",
+                "sync",
+                str(object=manifests),
+                "--config",
+                str(object=manifests / _CONFIG_NAME),
+            ],
             env={"HACKERRANK_API_TOKEN": "synthetic-token"},
         )
     assert expected in result.output
