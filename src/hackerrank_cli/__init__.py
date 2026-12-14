@@ -232,6 +232,28 @@ def create_cli(*, transport: Transport | None = None) -> click.Group:
     return cli
 
 
+def _read_system_prompt(
+    *, prompt_file: Path, system_prompt_max_chars: int
+) -> str:
+    """Read the UTF-8 prompt and validate its character count locally."""
+    try:
+        prompt = prompt_file.read_bytes().decode(encoding="utf-8")
+    except (OSError, UnicodeError):
+        msg = "Could not read --prompt-file as UTF-8."
+        raise click.ClickException(message=msg) from None
+    try:
+        validate_custom_system_prompt(
+            question_type=None,
+            custom_system_prompt=prompt,
+            system_prompt_max_chars=system_prompt_max_chars,
+        )
+    except ValueError as error:
+        raise click.BadParameter(
+            message=str(object=error), param_hint="--prompt-file"
+        ) from None
+    return prompt
+
+
 def _set_system_prompt(
     *,
     question_id: str,
@@ -248,21 +270,10 @@ def _set_system_prompt(
     ):
         msg = "QUESTION_ID must be a positive decimal integer."
         raise click.BadParameter(message=msg, param_hint="QUESTION_ID")
-    try:
-        prompt = prompt_file.read_bytes().decode(encoding="utf-8")
-    except (OSError, UnicodeError):
-        msg = "Could not read --prompt-file as UTF-8."
-        raise click.ClickException(message=msg) from None
-    try:
-        validate_custom_system_prompt(
-            question_type=None,
-            custom_system_prompt=prompt,
-            system_prompt_max_chars=system_prompt_max_chars,
-        )
-    except ValueError as error:
-        raise click.BadParameter(
-            message=str(object=error), param_hint="--prompt-file"
-        ) from None
+    prompt = _read_system_prompt(
+        prompt_file=prompt_file,
+        system_prompt_max_chars=system_prompt_max_chars,
+    )
     if dry_run:
         click.echo(
             message=(
