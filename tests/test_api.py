@@ -228,6 +228,32 @@ def test_question_prompt_validation_precedes_credentials(
     assert transport.requests == []
 
 
+def test_api_uses_prompt_limit_override(*, tmp_path: Path) -> None:
+    """The override applies during preparation and execution."""
+    payload = {"type": "fullstack", "custom_system_prompt": "x" * 40_001}
+    body = tmp_path / "body.json"
+    _ = body.write_text(data=jsonlib.dumps(obj=payload), encoding="utf-8")
+    transport = APITransport(
+        status=200, content=b"{}", fail=False, requests=[]
+    )
+    result = CliRunner().invoke(
+        cli=create_cli(transport=transport),
+        args=[
+            "api",
+            "call",
+            "api_create_question",
+            "--body-file",
+            str(object=body),
+            "--system-prompt-max-chars",
+            "40001",
+        ],
+        env={"HACKERRANK_API_TOKEN": "v3-synthetic"},
+        catch_exceptions=False,
+    )
+    assert result.exit_code == 0, result.output
+    assert transport.requests[-1][4] == payload
+
+
 def test_catalogue_help_and_schema_need_no_credentials() -> None:
     """Expose discoverable names and complete request schemas offline."""
     cli = create_cli(transport=None)

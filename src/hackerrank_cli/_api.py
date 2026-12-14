@@ -16,6 +16,7 @@ from hackerrank.api import (
 )
 from hackerrank.client import HackerRank
 from hackerrank.exceptions import HackerRankError
+from hackerrank.question_validation import DEFAULT_SYSTEM_PROMPT_MAX_CHARS
 from hackerrank.transports import Transport
 from hackerrank.types import JSONValue
 
@@ -28,6 +29,7 @@ class APICommandRequest:
     path_json: str
     query_json: str
     body_file: TextIO | None
+    system_prompt_max_chars: int
 
 
 def create_api_cli(*, transport: Transport | None) -> click.Group:
@@ -94,16 +96,24 @@ def create_api_cli(*, transport: Transport | None) -> click.Group:
         help="JSON request body file, or - for stdin.",
     )
     @click.option(
+        "--system-prompt-max-chars",
+        type=click.IntRange(min=1),
+        default=DEFAULT_SYSTEM_PROMPT_MAX_CHARS,
+        show_default=True,
+        help="Maximum system prompt length in characters.",
+    )
+    @click.option(
         "--dry-run",
         is_flag=True,
         help="Validate without credentials or network access.",
     )
-    def call(
+    def call(  # noqa: PLR0913 - Click command options.
         *,
         operation: str,
         path_json: str,
         query_json: str,
         body_file: TextIO | None,
+        system_prompt_max_chars: int,
         dry_run: bool,
     ) -> None:
         """Execute OPERATION and print status, headers and complete JSON
@@ -115,6 +125,7 @@ def create_api_cli(*, transport: Transport | None) -> click.Group:
                 path_json=path_json,
                 query_json=query_json,
                 body_file=body_file,
+                system_prompt_max_chars=system_prompt_max_chars,
             ),
             dry_run=dry_run,
             transport=transport,
@@ -159,18 +170,20 @@ def _call_api(
             if body_file is None
             else parse_api_object(text=body_file.read())
         )
-        selected, path, _ = prepare_operation(
+        prepared = prepare_operation(
             operation=operation,
             path_parameters=path_parameters,
             query=query,
             body=body,
+            system_prompt_max_chars=request.system_prompt_max_chars,
         )
     except (ValueError, TypeError, OSError) as error:
         raise click.BadParameter(
             message=f"Invalid API input: {error}"
         ) from None
+    selected = prepared.operation
     if dry_run:
-        click.echo(message=f"Would call {selected.method} {path}")
+        click.echo(message=f"Would call {selected.method} {prepared.path}")
         return
     variable = (
         "HACKERRANK_SCIM_API_TOKEN"
@@ -186,6 +199,7 @@ def _call_api(
         with HackerRank(
             api_key="scim-only" if selected.scim else credential,
             transport=transport,
+            system_prompt_max_chars=request.system_prompt_max_chars,
         ) as client:
             response = client.api.call(
                 operation=operation,

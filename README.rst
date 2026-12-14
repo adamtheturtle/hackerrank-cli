@@ -170,7 +170,8 @@ Set an existing project question's AI assistant prompt from a UTF-8 file:
    $ hackerrank questions set-system-prompt 123456 --prompt-file prompt.txt
 
 Use ``--dry-run`` to validate without credentials or network access.
-Prompts may contain up to 15,000 characters.
+Prompts may contain up to 40,000 characters by default.
+Pass ``--system-prompt-max-chars`` to change the limit for a command.
 Text is sent exactly as read, including whitespace and line endings.
 An empty file explicitly clears the prompt.
 The command uses the SDK metadata helper to preserve other question fields.
@@ -199,7 +200,8 @@ Dry runs validate requests offline, before reading credentials.
 Responses include status, headers and complete JSON data, including empty and
 pending responses.
 
-The complete API commands require ``hackerrank>=2026.11.7``.
+For question writes, ``api call --system-prompt-max-chars`` overrides the same
+default limit.
 
 Repository manifests
 --------------------
@@ -215,6 +217,8 @@ Publish the targets in your TOML configuration with
 
 The ``manifests`` command forwards arguments to ``hackerrank-manifests``.
 Run ``hackerrank manifests --help`` for the publisher's available commands.
+Set ``system_prompt_max_chars`` in the publishing TOML to override the
+40,000-character default for combined prompts.
 
 Pass ``--create-missing`` to bootstrap records and write their IDs to the
 source YAML.

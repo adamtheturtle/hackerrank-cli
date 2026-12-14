@@ -15,6 +15,10 @@ from hackerrank.client import HackerRank
 from hackerrank.exceptions import HackerRankError
 from hackerrank.project_configuration import configure_project_archive
 from hackerrank.projects import build_project_archive
+from hackerrank.question_validation import (
+    DEFAULT_SYSTEM_PROMPT_MAX_CHARS,
+    validate_custom_system_prompt,
+)
 from hackerrank.transports import Transport
 from hackerrank.types import QuestionChanges
 
@@ -190,10 +194,14 @@ def create_cli(*, transport: Transport | None = None) -> click.Group:
             path_type=Path, exists=True, dir_okay=False, readable=True
         ),
         required=True,
-        help=(
-            "UTF-8 system prompt, up to 15,000 characters. "
-            "An empty file clears it."
-        ),
+        help=("UTF-8 system prompt. An empty file clears it."),
+    )
+    @click.option(
+        "--system-prompt-max-chars",
+        type=click.IntRange(min=1),
+        default=DEFAULT_SYSTEM_PROMPT_MAX_CHARS,
+        show_default=True,
+        help="Maximum system prompt length in characters.",
     )
     @click.option(
         "--dry-run",
@@ -201,12 +209,17 @@ def create_cli(*, transport: Transport | None = None) -> click.Group:
         help="Validate the prompt without credentials or network access.",
     )
     def set_system_prompt(
-        *, question_id: str, prompt_file: Path, dry_run: bool
+        *,
+        question_id: str,
+        prompt_file: Path,
+        system_prompt_max_chars: int,
+        dry_run: bool,
     ) -> None:
         """Set the AI system prompt on an existing project question."""
         _set_system_prompt(
             question_id=question_id,
             prompt_file=prompt_file,
+            system_prompt_max_chars=system_prompt_max_chars,
             dry_run=dry_run,
             transport=transport,
         )
@@ -219,13 +232,33 @@ def create_cli(*, transport: Transport | None = None) -> click.Group:
     return cli
 
 
-_MAX_PROMPT_LENGTH = 15_000
+def _read_system_prompt(
+    *, prompt_file: Path, system_prompt_max_chars: int
+) -> str:
+    """Read the UTF-8 prompt and validate its character count locally."""
+    try:
+        prompt = prompt_file.read_bytes().decode(encoding="utf-8")
+    except (OSError, UnicodeError):
+        msg = "Could not read --prompt-file as UTF-8."
+        raise click.ClickException(message=msg) from None
+    try:
+        validate_custom_system_prompt(
+            question_type=None,
+            custom_system_prompt=prompt,
+            system_prompt_max_chars=system_prompt_max_chars,
+        )
+    except ValueError as error:
+        raise click.BadParameter(
+            message=str(object=error), param_hint="--prompt-file"
+        ) from None
+    return prompt
 
 
 def _set_system_prompt(
     *,
     question_id: str,
     prompt_file: Path,
+    system_prompt_max_chars: int,
     dry_run: bool,
     transport: Transport | None,
 ) -> None:
@@ -237,14 +270,10 @@ def _set_system_prompt(
     ):
         msg = "QUESTION_ID must be a positive decimal integer."
         raise click.BadParameter(message=msg, param_hint="QUESTION_ID")
-    try:
-        prompt = prompt_file.read_bytes().decode(encoding="utf-8")
-    except (OSError, UnicodeError):
-        msg = "Could not read --prompt-file as UTF-8."
-        raise click.ClickException(message=msg) from None
-    if len(prompt) > _MAX_PROMPT_LENGTH:
-        msg = "System prompt must be at most 15,000 characters."
-        raise click.BadParameter(message=msg, param_hint="--prompt-file")
+    prompt = _read_system_prompt(
+        prompt_file=prompt_file,
+        system_prompt_max_chars=system_prompt_max_chars,
+    )
     if dry_run:
         click.echo(
             message=(
@@ -255,7 +284,11 @@ def _set_system_prompt(
         return
     api_key = _api_key()
     try:
-        with HackerRank(api_key=api_key, transport=transport) as client:
+        with HackerRank(
+            api_key=api_key,
+            transport=transport,
+            system_prompt_max_chars=system_prompt_max_chars,
+        ) as client:
             _write_system_prompt(
                 client=client, question_id=question_id, prompt=prompt
             )

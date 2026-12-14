@@ -763,19 +763,21 @@ wheels = [
 
 [[package]]
 name = "hackerrank"
-version = "2026.12.4.1"
+version = "2026.12.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beartype" },
     { name = "httpx" },
     { name = "httpx2" },
     { name = "pydantic" },
+    { name = "pydantic-yaml" },
     { name = "pyyaml" },
+    { name = "ruamel-yaml" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f4/3a/4c1cc6f0a5adffd009b259770d5ef06d5600e32416b132f3ddbc325a3b4b/hackerrank-2026.12.4.1.tar.gz", hash = "sha256:deea6173386fac4247ac3afc13f07cb463ad3cb48b661a5506116902b7d962e1", size = 224007, upload-time = "2026-12-04T14:19:48.782Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/74/d6/183c668f2bf3921a3952ccbb271894188e1e7be58077a60107372a4fd4e7/hackerrank-2026.12.14.tar.gz", hash = "sha256:20eabbb8150cf701b7052532a2f92e68670a3c327769f9900ccc4fdb4c851acd", size = 261122, upload-time = "2026-12-14T14:12:13.157Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/91/02/71cf75b653a1e6917a7c4c0a5f9fccc1c740e362064ae1667a9a92cfebf8/hackerrank-2026.12.4.1-py3-none-any.whl", hash = "sha256:d6adad582e0e353901142933840b4dcc810effe17a0ebc705cd72aebc597c288", size = 105492, upload-time = "2026-12-04T14:19:47.273Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/2e/dcb37393ba66904a3b1ab7896faf94df729e0b4b7694dc3d831ed0b967a4/hackerrank-2026.12.14-py3-none-any.whl", hash = "sha256:f205f7955f7eacec7e9789e0579ed2b9f7fe43b60745bca287287b294938fc9f", size = 107129, upload-time = "2026-12-14T14:12:11.724Z" },
 ]
 
 [[package]]
@@ -853,8 +855,8 @@ format-dedent = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=8.3,<8.6" },
-    { name = "hackerrank", specifier = ">=2026.11.24.2" },
-    { name = "hackerrank-manifests", specifier = ">=2026.12.9.2" },
+    { name = "hackerrank", specifier = ">=2026.12.14" },
+    { name = "hackerrank-manifests", specifier = ">=2026.12.14" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "httpx2", specifier = ">=2.12" },
     { name = "pathspec", specifier = ">=1" },
@@ -918,7 +920,7 @@ format-dedent = [{ name = "format-dedent", git = "https://github.com/adamtheturt
 
 [[package]]
 name = "hackerrank-manifests"
-version = "2026.12.9.2"
+version = "2026.12.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -927,9 +929,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "ruamel-yaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5a/12/30d426276874755ce67fa1e6ca0403472f3b9eda72878010106158b46d60/hackerrank_manifests-2026.12.9.2.tar.gz", hash = "sha256:645092b93616f8d58152dfecca39993333f9b2bd4755cbe7a6a4138d220fe2ad", size = 131530, upload-time = "2026-12-09T18:43:40.151Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/c3/baf0415ac8242e517fbbc44932f19cb4ce07408aae4839ca9dac3de6953b/hackerrank_manifests-2026.12.14.tar.gz", hash = "sha256:780ac895f6e92a5931523ce301f3b5e5f710d6d6d0e83e5bb18741d3eceb3c95", size = 141404, upload-time = "2026-12-14T14:14:54.933Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e8/19/e6b393dedb46891bf55878807b1a5b3449424d04f8d1a83cdc14e3a51964/hackerrank_manifests-2026.12.9.2-py3-none-any.whl", hash = "sha256:38f482171fa214f848351202395e6083b3f158a849f891af1eb290916588a6c2", size = 36573, upload-time = "2026-12-09T18:43:39.109Z" },
+    { url = "https://files.pythonhosted.org/packages/77/c5/fc3f2076810a2a6d2cf0ac5c97a171598e09b33936b6d5763ca81b737cb4/hackerrank_manifests-2026.12.14-py3-none-any.whl", hash = "sha256:a13efde706f07981c80fc805b8af79bf19c8177b82f2d61619b5cac5e31329da", size = 38500, upload-time = "2026-12-14T14:14:53.765Z" },
 ]
 
 [[package]]
@@ -1700,6 +1702,21 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ed/1d/0e2d5bb47dc729ddf21fb846cb1ac85baf6290eca5ef1ee3d871712496f4/pydantic_core-2.50.5-graalpy313-graalpy253_313_native-macosx_11_0_arm64.whl", hash = "sha256:d7826407ed74ff8e6cc6e6df7ffbf180e9b449ab1516f28eb5f6e2a489bc5129", size = 2054207, upload-time = "2026-11-19T12:56:17.916Z" },
     { url = "https://files.pythonhosted.org/packages/59/61/f1b75d2dffa662c4326adc6b16881f98158717cfd461936c2f0c36d9d1c8/pydantic_core-2.50.5-graalpy313-graalpy253_313_native-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:c415a8da7c89a3dd32d988a9117bf0a52371769b77b0943bcfd50b281ecefb8d", size = 2125491, upload-time = "2026-11-19T12:56:19.202Z" },
     { url = "https://files.pythonhosted.org/packages/e5/78/104a8c414f58132acaa6b2ce4cc3441b8cc556df0f7fcc9ca8c07473f17a/pydantic_core-2.50.5-graalpy313-graalpy253_313_native-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ea7429e3adb2f2fd81e2d6e8942e5c1cd760a6e6be5b7574d2ee5499b5e19e67", size = 2284742, upload-time = "2026-11-19T12:56:20.825Z" },
+]
+
+[[package]]
+name = "pydantic-yaml"
+version = "1.8.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "pydantic-core" },
+    { name = "ruamel-yaml" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/55/27/3fd319e3cd0bb1b26222ea9e85a797175993bac0e9c1250ed3b8de41b1bc/pydantic_yaml-1.8.1.tar.gz", hash = "sha256:96803729cc8da863be6b57e988dcec8fbfd57002b33e6598be8a5c299e12e20b", size = 21171, upload-time = "2026-12-06T11:49:33.958Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ca/55/e361435ba67484509f59bbb2d2bd4803e55f5686a120e5635f080882df3c/pydantic_yaml-1.8.1-py3-none-any.whl", hash = "sha256:4ef7de9c34386d24ba3694d041f8e4897857535d498ff0f34b0f868a1f506bd1", size = 18491, upload-time = "2026-12-06T11:49:32.951Z" },
 ]
 
 [[package]]
