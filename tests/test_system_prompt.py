@@ -28,12 +28,20 @@ _QUESTION: dict[str, JSONValue] = {
 
 
 @pytest.mark.parametrize(
-    argnames="prompt",
-    argvalues=["", "  Give hints.\r\nDo not solve.  ", "🐢" * 15_000],
-    ids=["empty", "multiline", "unicode-limit"],
+    argnames=("prompt", "options"),
+    argvalues=[
+        pytest.param("", [], id="empty"),
+        pytest.param("  Give hints.\r\nDo not solve.  ", [], id="multiline"),
+        pytest.param("🐢" * 40_000, [], id="unicode-limit"),
+        pytest.param(
+            "x" * 40_001,
+            ["--system-prompt-max-chars", "40001"],
+            id="custom-limit",
+        ),
+    ],
 )
 def test_prompt_update_preserves_metadata(
-    *, tmp_path: Path, prompt: str
+    *, tmp_path: Path, prompt: str, options: list[str]
 ) -> None:
     """Empty files clear prompts; exact text survives a full update."""
     prompt_file = tmp_path / "prompt.txt"
@@ -51,6 +59,7 @@ def test_prompt_update_preserves_metadata(
                 "123456",
                 "--prompt-file",
                 str(object=prompt_file),
+                *options,
             ],
             env={"HACKERRANK_API_TOKEN": "synthetic-secret"},
         )
@@ -75,7 +84,7 @@ def test_prompt_update_preserves_metadata(
 
 @pytest.mark.parametrize(
     argnames=("contents", "message"),
-    argvalues=[(b"\xff", "UTF-8"), (b"x" * 15_001, "15,000")],
+    argvalues=[(b"\xff", "UTF-8"), (b"x" * 40_001, "40,000")],
     ids=["invalid-utf8", "overlong"],
 )
 def test_invalid_prompt_is_local(
