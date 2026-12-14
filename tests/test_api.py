@@ -229,7 +229,7 @@ def test_question_prompt_validation_precedes_credentials(
 
 
 def test_api_uses_prompt_limit_override(*, tmp_path: Path) -> None:
-    """Both offline preparation and API execution use the selected limit."""
+    """The override applies during preparation and execution."""
     payload = {"type": "fullstack", "custom_system_prompt": "x" * 40_001}
     body = tmp_path / "body.json"
     _ = body.write_text(data=jsonlib.dumps(obj=payload), encoding="utf-8")
