@@ -66,7 +66,7 @@ dev = [
   "pytest==9.2.0",
   "pytest-beartype==0.3.0",
   "pytest-cov==7.1",
-  "pytest-fail-on-skip==2026.12.16",
+  "pytest-fail-on-skip==2026.12.16.1",
   "pytest-regressions==2.11.0",
   "pytest-xdist==3.8.0",
   "respx==0.23.1",
@@ -256,19 +256,10 @@ analysis.strict-generic-narrowing = true
 ini_options.testpaths = [ "tests" ]
 ini_options.addopts = "-n auto --cov --cov-config=pyproject.toml"
 ini_options.xfail_strict = true
+ini_options.allow_skip = [ "tests/test_posix_sources.py" ]
 ini_options.beartype_packages = [ "hackerrank_cli" ]
 ini_options.beartype_test_fixtures = true
 ini_options.beartype_tests = true
-ini_options.fail_on_skip = [
-  "tests/test_api.py",
-  "tests/test_archive.py",
-  "tests/test_cli.py",
-  "tests/test_help.py",
-  "tests/test_http.py",
-  "tests/test_manifests.py",
-  "tests/test_project_configuration.py",
-  "tests/test_system_prompt.py",
-]
 
 [tool.coverage]
 run.source = [ "hackerrank_cli" ]
