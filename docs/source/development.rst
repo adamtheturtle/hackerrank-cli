@@ -12,7 +12,8 @@ Python 3.13 or later is required by the SDK.
 The released SDK exposes ``questions.upload_project_zip``.
 This CLI prepares filtered ZIPs with the standard library and uses the public
 released SDK for multipart serialization and all API communication.
-To update a project's AI prompt, use the SDK's question read and update methods.
+To update a project's AI prompt, use the SDK's question read and update
+methods.
 The SDK determines which question types support prompts and validates generic
 question writes before credentials or network requests are needed.
 It does not import private SDK helpers or install an unreleased Git dependency.
