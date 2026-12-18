@@ -30,6 +30,8 @@ jobs:
           python-version: ${{ matrix.python }}
           enable-cache: true
       - run: uv run --locked pytest
+        env:
+          PYTEST_ADDOPTS: ${{ matrix.os == 'ubuntu-latest' && '-o allow_skip=' || '' }}
   package:
     runs-on: ubuntu-latest
     steps:
