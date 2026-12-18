@@ -196,7 +196,9 @@ def test_explicit_git_metadata_rejected(
 
 @pytest.mark.parametrize(argnames="mode", argvalues=["directory", "file"])
 def test_archive_mode_preserved(*, mode: str, tmp_path: Path) -> None:
-    """Project archives preserve source permissions for startup scripts."""
+    """Project archives preserve source permissions for startup
+    scripts.
+    """
     source = tmp_path / "start.sh"
     _ = source.write_bytes(data=b"#!/bin/sh\nexit 0\n")
     if os.name == "posix":
