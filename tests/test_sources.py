@@ -1,7 +1,10 @@
 """Verify symlink and filesystem boundaries using real temporary trees."""
 
 import os
+import stat
+from io import BytesIO
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 from click.testing import CliRunner
@@ -189,3 +192,31 @@ def test_explicit_git_metadata_rejected(
     assert result.exit_code == 1
     assert "Git metadata cannot be uploaded" in result.output
     assert transport.requests == []
+
+
+@pytest.mark.parametrize(argnames="mode", argvalues=["directory", "file"])
+def test_archive_mode_preserved(*, mode: str, tmp_path: Path) -> None:
+    """Project archives preserve source permissions for startup scripts."""
+    source = tmp_path / "start.sh"
+    _ = source.write_bytes(data=b"#!/bin/sh\nexit 0\n")
+    if os.name == "posix":
+        expected_mode = 0o755
+        source.chmod(mode=expected_mode)
+    else:
+        expected_mode = stat.S_IMODE(source.stat().st_mode)
+    transport = recording_transport(status=200, failure=None)
+    path = tmp_path if mode == "directory" else source
+    result = CliRunner().invoke(
+        cli=create_cli(transport=transport),
+        args=["questions", "upload", "123456", f"--{mode}", str(object=path)],
+        env={"HACKERRANK_API_TOKEN": "synthetic-secret"},
+    )
+    assert result.exit_code == 0, result.output
+    [(_, _, _, files)] = transport.requests
+    assert files is not None
+    with ZipFile(file=BytesIO(initial_bytes=files["file"][1])) as archive:
+        assert (
+            stat.S_IMODE(archive.getinfo(name="start.sh").external_attr >> 16)
+            == expected_mode
+        )
+        assert archive.read(name="start.sh") == b"#!/bin/sh\nexit 0\n"
