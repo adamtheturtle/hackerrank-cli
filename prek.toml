@@ -153,7 +153,8 @@ hooks = [
     id = "actionlint",
     name = "actionlint",
     entry = "uv run --locked --group=dev actionlint",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     pass_filenames = false,
     types_or = ["yaml"],
 
@@ -165,7 +166,8 @@ hooks = [
     id = "shellcheck",
     name = "shellcheck",
     entry = "uv run --locked --group=dev shellcheck --shell=bash",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["shell"],
 
 
@@ -177,7 +179,8 @@ hooks = [
     id = "shellcheck-docs",
     name = "shellcheck-docs",
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=shell --language=console --command=\"shellcheck --shell=bash\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "markdown",
       "rst"
@@ -191,7 +194,8 @@ hooks = [
     id = "shfmt",
     name = "shfmt",
     entry = "uv run --locked --group=dev shfmt --write --space-redirects --indent=4",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["shell"],
 
 
@@ -203,7 +207,8 @@ hooks = [
     id = "shfmt-docs",
     name = "shfmt-docs",
     entry = "uv run --locked --group=dev doccmd --language=shell --language=console --skip-marker=shfmt --no-pad-file --command=\"shfmt --write --space-redirects --indent=4\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "markdown",
       "rst"
@@ -217,7 +222,8 @@ hooks = [
     id = "pydocstringformatter",
     name = "pydocstringformatter",
     entry = "uv run --locked --group=dev pydocstringformatter",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["python"],
 
 
@@ -232,7 +238,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev -m mypy",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "python",
       "toml"
@@ -247,7 +254,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 540,
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --language=python --command=\"mypy\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     require_serial = true,
     types_or = [
       "markdown",
@@ -262,7 +270,8 @@ hooks = [
     groups = ["fast", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev -m check_manifest --no-build-isolation",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     pass_filenames = false
 
   },
@@ -273,7 +282,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev -m pyright .",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "python",
       "toml"
@@ -288,7 +298,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 540,
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"pyright\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "markdown",
       "rst"
@@ -302,7 +313,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 530,
     entry = "uv run --locked --group=dev -m pyright --ignoreexternal --verifytypes hackerrank_cli",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     pass_filenames = false,
     types_or = ["python"]
 
@@ -314,7 +326,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev ty check",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "python",
       "toml"
@@ -329,7 +342,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 540,
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"ty check\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "markdown",
       "rst"
@@ -343,7 +357,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev pyrefly check",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "python",
       "toml"
@@ -358,7 +373,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 520,
     entry = "uv run --locked --group=dev pyrefly coverage check --strict --fail-under 100",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "python",
       "toml"
@@ -373,7 +389,8 @@ hooks = [
     groups = ["typecheck", "lint-pre-push"],
     priority = 540,
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"pyrefly check\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "markdown",
       "rst"
@@ -384,7 +401,8 @@ hooks = [
     id = "vulture",
     name = "vulture",
     entry = "uv run --locked --group=dev -m vulture .",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["python"],
     pass_filenames = false,
 
@@ -396,7 +414,8 @@ hooks = [
     id = "vulture-docs",
     name = "vulture docs",
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"vulture\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "markdown",
       "rst"
@@ -410,7 +429,8 @@ hooks = [
     id = "pyroma",
     name = "pyroma",
     entry = "uv run --locked --group=dev -m pyroma --min 10 .",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     pass_filenames = false,
     types_or = ["toml"],
 
@@ -422,7 +442,8 @@ hooks = [
     id = "deptry",
     name = "deptry",
     entry = "uv run --locked --group=dev -m deptry src/",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     pass_filenames = false,
 
     priority = 510,
@@ -432,8 +453,9 @@ hooks = [
   {
     id = "pylint",
     name = "pylint",
-    entry = "uv run --locked pylint bin/ src/ tests/ docs/",
-    language = "system",
+    entry = "uv run --locked --group=dev pylint bin/ src/ tests/ docs/",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     stages = ["manual"],
     groups = ["pylint", "lint-manual"],
     priority = 600,
@@ -444,7 +466,8 @@ hooks = [
     id = "pylint-docs",
     name = "pylint-docs",
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"pylint\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     stages = ["manual"],
     groups = ["pylint", "lint-manual"],
     priority = 605,
@@ -457,6 +480,7 @@ hooks = [
   {
     id = "format-dedent",
     name = "Format multiline strings with dedent",
+    # Install only the formatter so this hook can run without building the project.
     entry = "uv run --locked --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write --keyword-argument --line-length 79",
     language = "python",
     additional_dependencies = ["uv==0.14.0"],
@@ -470,7 +494,8 @@ hooks = [
     id = "ruff-check-fix",
     name = "Ruff check fix",
     entry = "uv run --locked --group=dev -m ruff check --fix",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["python"],
 
 
@@ -482,7 +507,8 @@ hooks = [
     id = "ruff-check-fix-docs",
     name = "Ruff check fix docs",
     entry = "uv run --locked --group=dev doccmd --language=python --command=\"ruff check --fix\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "markdown",
       "rst"
@@ -496,7 +522,8 @@ hooks = [
     id = "ruff-format-fix",
     name = "Ruff format",
     entry = "uv run --locked --group=dev -m ruff format",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["python"],
 
 
@@ -508,7 +535,8 @@ hooks = [
     id = "ruff-format-fix-docs",
     name = "Ruff format docs",
     entry = "uv run --locked --group=dev doccmd --language=python --no-pad-file --command=\"ruff format\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "markdown",
       "rst"
@@ -522,7 +550,8 @@ hooks = [
     id = "strict-kwargs-fix",
     name = "strict-kwargs",
     entry = "uv run --locked --group=dev strict-kwargs check --fix",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["python"],
 
     stages = ["pre-commit"],
@@ -533,7 +562,8 @@ hooks = [
     id = "no-defaults",
     name = "no-defaults",
     entry = "uv run --locked --group=dev no-defaults",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["python"],
 
     stages = ["pre-commit"],
@@ -544,7 +574,8 @@ hooks = [
     id = "vale-sync",
     name = "vale sync",
     entry = "uv run --locked --group=dev vale sync",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     pass_filenames = false,
     files = { glob = ["**/*.{rst,md}", ".vale.ini"] },
 
@@ -555,7 +586,8 @@ hooks = [
     id = "snapper",
     name = "snapper",
     entry = "uv run --locked --group=dev snapper --native --max-width 79 --in-place",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "rst",
       "markdown"
@@ -568,7 +600,8 @@ hooks = [
     id = "vale",
     name = "vale",
     entry = "uv run --locked --group=dev vale",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "rst",
       "markdown"
@@ -582,7 +615,8 @@ hooks = [
     id = "doc8",
     name = "doc8",
     entry = "uv run --locked --group=dev -m doc8",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["rst"],
 
     priority = 500,
@@ -593,7 +627,8 @@ hooks = [
     id = "interrogate",
     name = "interrogate",
     entry = "uv run --locked --group=dev -m interrogate",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["python"],
 
 
@@ -605,7 +640,8 @@ hooks = [
     id = "interrogate-docs",
     name = "interrogate docs",
     entry = "uv run --locked --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command=\"interrogate\"",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = [
       "markdown",
       "rst"
@@ -619,7 +655,8 @@ hooks = [
     id = "pyproject-fmt-fix",
     name = "pyproject-fmt",
     entry = "uv run --locked --group=dev pyproject-fmt",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["toml"],
     files = { glob = "**/pyproject.toml" },
 
@@ -631,7 +668,8 @@ hooks = [
     id = "linkcheck",
     name = "linkcheck",
     entry = "uv run --locked --group=dev sphinx-build -M linkcheck docs/source docs/build -W --keep-going -d docs/build/.doctrees-linkcheck",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["rst", "markdown"],
     stages = ["manual"],
     groups = ["docs", "lint-manual"],
@@ -643,7 +681,8 @@ hooks = [
     id = "spelling",
     name = "spelling",
     entry = "uv run --locked --group=dev sphinx-build -M spelling docs/source docs/build -W -d docs/build/.doctrees-spelling",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["rst", "markdown"],
     stages = ["manual"],
     groups = ["docs", "lint-manual"],
@@ -655,7 +694,8 @@ hooks = [
     id = "docs",
     name = "Build Documentation",
     entry = "uv run --locked --group=dev sphinx-build -M html docs/source docs/build -W -d docs/build/.doctrees-html",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     stages = ["manual"],
     groups = ["docs", "lint-manual"],
     priority = 610,
@@ -666,7 +706,8 @@ hooks = [
     id = "yamlfix",
     name = "yamlfix",
     entry = "uv run --locked --group=dev yamlfix",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["yaml"],
 
 
@@ -678,7 +719,8 @@ hooks = [
     id = "zizmor",
     name = "zizmor",
     entry = "uv run --locked --group=dev zizmor --strict-collection .github",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     pass_filenames = false,
     types_or = ["yaml"],
 
@@ -690,7 +732,8 @@ hooks = [
     id = "sphinx-lint",
     name = "sphinx-lint",
     entry = "uv run --locked --group=dev sphinx-lint --enable=all",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     types_or = ["rst"],
 
     priority = 500,
@@ -705,8 +748,10 @@ hooks = [
   {
     id = "uv-lock",
     name = "uv lock",
+    # Use uv lock directly so checking for drift cannot refresh the lockfile.
     entry = "uv lock --locked",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     pass_filenames = false,
     files = { glob = ["pyproject.toml", "uv.lock"] },
     priority = 95,
@@ -739,7 +784,8 @@ hooks = [
     id = "import-linter",
     name = "Import Linter",
     entry = "uv run --locked --group=dev lint-imports --no-cache",
-    language = "system",
+    language = "python",
+    additional_dependencies = ["uv==0.14.0"],
     pass_filenames = false,
     always_run = true,
     stages = ["pre-push"],
@@ -769,6 +815,7 @@ hooks = [
   {
     id = "fixit",
     name = "Check Python code with Fixit",
+    # Fixit requires Click <8.2. Its own lockfile keeps that cap out of dev.
     entry = "uv run --project .github/fixit --locked --isolated fixit lint src docs tests",
     language = "python",
     pass_filenames = false,
