@@ -67,7 +67,7 @@ dev = [
   "pytest-beartype==0.3.0",
   "pytest-cov==7.1",
   "pytest-fail-on-skip==2026.12.16.1",
-  "pytest-regressions==2.11.0",
+  "pytest-regressions==3.0.0",
   "pytest-xdist==3.9.0",
   "respx==0.23.1",
   "ruff==0.17.8",
