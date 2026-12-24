@@ -3,7 +3,6 @@ recursive-include src *.py *.typed
 recursive-include docs *.rst *.md *.py
 recursive-include newsfragments *
 include .vale.ini prek.toml spelling_private_dict.txt zizmor.yml
-recursive-include styles/snapper *.yml
 include .github/dependabot.yml
 recursive-include .github/workflows *.yml
 include Dockerfile flake.nix flake.lock uv.lock
