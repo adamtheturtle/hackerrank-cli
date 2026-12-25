@@ -130,6 +130,38 @@ class APITransport(Transport):
         )
 
 
+def test_workspace_archives_survive_a_pending_combined_export() -> None:
+    """Preserve the individual signed URLs in their original order."""
+    artifacts = {
+        "ai_session_archives": [
+            "https://example.com/b.zip",
+            "https://example.com/a.zip",
+        ],
+        "ai_sessions_url": {"state": "unavailable", "location": None},
+    }
+    payload = {"questions": [{"artifacts": artifacts}]}
+    transport = APITransport(
+        status=200,
+        content=jsonlib.dumps(obj=payload).encode(),
+        fail=False,
+        requests=[],
+    )
+    result = CliRunner().invoke(
+        cli=create_cli(transport=transport),
+        args=[
+            "api",
+            "call",
+            "api_get_interview_artifacts",
+            "--path",
+            '{"interview_id":"123"}',
+        ],
+        env={"HACKERRANK_API_TOKEN": "synthetic"},
+        catch_exceptions=False,
+    )
+    assert result.exit_code == 0, result.output
+    assert parse_api_object(text=result.output)["data"] == payload
+
+
 def test_every_documented_operation_is_runnable(*, tmp_path: Path) -> None:
     """Cover all 76 operations, including writes, ATS and separate-token
     SCIM.
