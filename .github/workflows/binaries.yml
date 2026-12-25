@@ -90,7 +90,7 @@ jobs:
             ' <<< "$IDENTITIES")"
             signing=(--codesign-identity "$signing_identity")
           fi
-          uv run --locked --group binary pyinstaller --clean --onefile --copy-metadata hackerrank-cli --name "$NAME" "${signing[@]}" bin/hackerrank_wrapper.py
+          uv run --locked --group binary pyinstaller --clean --onefile --copy-metadata hackerrank-cli --collect-data hackerrank --name "$NAME" "${signing[@]}" bin/hackerrank_wrapper.py
       - name: Verify Developer ID signature
         if: runner.os == 'macOS' && inputs.notarize
         run: codesign --verify --strict --verbose=2 dist/hackerrank-macos
@@ -103,6 +103,7 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then executable="$executable.exe"; fi
           "$executable" --help
           "$executable" --version
+          "$executable" api describe api_get_interview_artifacts | grep -F '"ai_session_archives"'
           "$executable" manifests --help
           "$executable" questions upload --help
       - name: Notarize macOS binary
