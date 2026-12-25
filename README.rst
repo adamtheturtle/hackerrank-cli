@@ -188,6 +188,7 @@ to inspect parameters and body schemas.
 .. code-block:: console
 
    hackerrank api call api_list_all_tests --query '{"limit": 10}'
+   hackerrank api call api_get_interview_artifacts --path '{"interview_id": "123"}'
    hackerrank api call api_update_interviewer_note --path '{"interview_id": "123"}' --body-file note.json --dry-run
 
 ``--path`` and ``--query`` accept JSON objects.
@@ -199,6 +200,12 @@ host.
 Dry runs validate requests offline, before reading credentials.
 Responses include status, headers and complete JSON data, including empty and
 pending responses.
+
+For fullstack interviews, look for ``ai_session_archives`` in each question's
+``artifacts`` object.
+It lists signed workspace ZIP URLs from oldest to newest.
+They expire after one hour and can be available while the combined ZIP in
+``ai_sessions_url`` is still pending.
 
 For question writes, ``api call --system-prompt-max-chars`` overrides the same
 default limit.
